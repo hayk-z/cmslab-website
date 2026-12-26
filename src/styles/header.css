@@ -1,0 +1,287 @@
+/* Local variable subsets from Fontsource. The OFL licenses are in public/fonts. */
+@font-face {
+  font-family: "CMSLab Inter";
+  src: url("/fonts/inter-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "CMSLab Armenian";
+  src: url("/fonts/noto-sans-armenian.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+.site-header {
+  --header-height: 5.75rem;
+  --gutter: clamp(2rem, 3.5vw, 3.5rem);
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 10;
+  background: var(--color-white);
+  border-bottom: 1px solid #e1e6ef;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 1.85vw, 1.75rem);
+  max-width: 1440px;
+  height: var(--header-height);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.site-header a, .section-links span {
+  font-family: "CMSLab Inter", "CMSLab Armenian", system-ui, sans-serif;
+}
+
+.site-header a {
+  font-weight: 500;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+
+.site-header a:hover {
+  text-decoration: none;
+}
+
+.site-header a:focus-visible, #menu-toggle:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Compensate for the white canvas on both sides of the original 8:3 PNG. */
+.site-header .logo {
+  --logo-width: clamp(12rem, 16vw, 14rem);
+  flex: none;
+  width: var(--logo-width);
+  margin-inline: calc(-0.13 * var(--logo-width)) calc(-0.09 * var(--logo-width));
+}
+
+.logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.section-links, .languages, .join-link {
+  display: flex;
+  align-items: center;
+}
+
+#main-nav {
+  display: var(--show-links, flex);
+  align-items: center;
+  flex: 1;
+  gap: inherit;
+  white-space: nowrap;
+}
+
+.section-links {
+  justify-content: center;
+  gap: clamp(1.125rem, 2vw, 2rem);
+  flex: 1;
+}
+
+.section-links a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.section-links span {
+  position: relative;
+}
+
+.section-links span::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -0.4rem;
+  height: 2px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 160ms ease;
+}
+
+.section-links a:is(:hover, :focus-visible, [aria-current]) {
+  color: var(--color-accent);
+}
+
+.section-links a:is(:hover, :focus-visible, [aria-current]) span::after {
+  transform: scaleX(1);
+}
+
+.site-header .join-link {
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  padding: 0.65rem 1.15rem;
+  border-radius: 7px;
+  background: var(--color-accent);
+  color: var(--color-white);
+  font-weight: 600;
+}
+
+.site-header .join-link:is(:hover, :focus-visible, [aria-current]) {
+  background: #194bcc;
+}
+
+.site-header .join-link[aria-current] {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.languages {
+  margin-inline-start: auto;
+  gap: 0.25rem;
+}
+
+.languages a {
+  display: grid;
+  place-items: center;
+  min-width: 2.25rem;
+  min-height: 2.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.languages a + a {
+  position: relative;
+  padding-inline-start: 0.75rem;
+}
+
+.languages a + a::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  height: 1em;
+  width: 1px;
+  background: #bcc7d6;
+}
+
+.languages a:is([aria-current], :hover) {
+  color: var(--color-accent);
+}
+
+.languages a[aria-current] {
+  font-weight: 750;
+}
+
+#menu-toggle {
+  display: var(--show-toggle, none);
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-right: -0.5rem;
+  color: var(--color-primary);
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#menu-toggle:is(:hover, :focus-visible) {
+  color: var(--color-accent);
+  background: var(--color-light-blue);
+}
+
+#menu-toggle .close-icon,
+#menu-toggle:has(+ :popover-open) .menu-icon {
+  display: none;
+}
+
+#menu-toggle:has(+ :popover-open) .close-icon {
+  display: inline;
+}
+
+#mobile-nav {
+  position: fixed;
+  inset: calc(var(--header-height) + 1px) 0 auto auto;
+  margin: 0;
+  width: min(100%, 26rem);
+  max-height: calc(100dvh - var(--header-height) - 1px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.5rem var(--gutter) max(1.5rem, env(safe-area-inset-bottom));
+  background: var(--color-white);
+  color: var(--color-primary);
+  border: none;
+  border-block-end: var(--border);
+  box-shadow: 0 10px 20px rgb(16 35 62 / 6%);
+}
+
+#mobile-nav .section-links {
+  display: block;
+}
+
+#mobile-nav .section-links a {
+  min-height: 3.125rem;
+  border-bottom: 1px solid #edf0f5;
+  overflow-wrap: anywhere;
+}
+
+#mobile-nav .join-link {
+  margin-top: 1.25rem;
+}
+
+/* Keep the full Armenian labels at 14px with tighter gaps on wide screens. */
+@media (width >= 89em) {
+  .header-inner:lang(hy) {
+    padding-inline: 2.5rem;
+    gap: 1.25rem;
+  }
+
+  .site-header:lang(hy) .logo {
+    --logo-width: 12rem;
+  }
+
+  #main-nav:lang(hy) .section-links {
+    gap: 1rem;
+  }
+
+  #main-nav:lang(hy) a {
+    font-size: 0.875rem;
+  }
+}
+
+@media (width < 89em) {
+  .site-header:lang(hy) {
+    --show-links: none;
+    --show-toggle: flex;
+  }
+}
+
+@media (width < 71em) {
+  .site-header {
+    --header-height: 5rem;
+    --show-links: none;
+    --show-toggle: flex;
+  }
+}
+
+@media (width < 40em) {
+  .site-header {
+    --header-height: 4.5rem;
+    --gutter: 1.25rem;
+  }
+
+  .header-inner {
+    gap: 0.5rem;
+  }
+
+  .site-header .logo {
+    --logo-width: clamp(9rem, 46vw, 11.5rem);
+    margin-inline-start: -0.875rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header a, .section-links span::after {
+    transition: none;
+  }
+}

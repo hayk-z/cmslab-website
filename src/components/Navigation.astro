@@ -1,0 +1,32 @@
+---
+import { navigation } from '../navigation';
+import { pageUrl, translations, type LocalizedPage } from '../i18n/utils';
+
+interface Props extends LocalizedPage {
+  mobile?: boolean;
+}
+
+const { lang, page, mobile = false } = Astro.props;
+const t = translations[lang];
+const sections = navigation.filter((id) => id !== 'joinUs' && (mobile || id !== 'home'));
+---
+
+<nav
+  id={mobile ? 'mobile-nav' : 'main-nav'}
+  popover={mobile ? 'auto' : undefined}
+  aria-label={t.mainNavigation}
+>
+  <div class="section-links">
+    {sections.map((id) => (
+      <a href={pageUrl(lang, id)} aria-current={id === page ? 'page' : undefined}>
+        <span>{t.navigation[id]}</span>
+      </a>
+    ))}
+  </div>
+  <a class="join-link" href={pageUrl(lang, 'joinUs')} aria-current={page === 'joinUs' ? 'page' : undefined}>
+    {t.navigation.joinUs}
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3.5 12.5l9-9M4.5 3.5h8v8" />
+    </svg>
+  </a>
+</nav>

@@ -49,6 +49,7 @@ a:hover {
 }
 
 .skip-link {
+  z-index: 11;
   position: absolute;
   left: 1rem;
   top: 1rem;
@@ -61,76 +62,8 @@ a:hover {
   transform: none;
 }
 
-header, footer {
-  background: var(--color-white);
-}
-
-header {
-  border-bottom: var(--border);
-}
-
-.header-inner, .footer-inner, .languages, #main-nav {
-  display: flex;
-  align-items: center;
-}
-
-.header-inner {
-  flex-wrap: wrap;
-  padding-top: 1rem;
-  gap: 1rem;
-}
-
-/* Align the artwork inside the PNG's white margin with the navigation. */
-.header-inner > .logo {
-  margin-inline-start: max(-2.375rem, -3vw);
-  margin-inline-end: auto;
-}
-
 .eyebrow, footer a {
   color: var(--color-accent);
-}
-
-.languages {
-  font-size: 0.875rem;
-  font-weight: 650;
-  gap: 0.25rem;
-}
-
-.languages a {
-  padding: 0.6rem 0.8rem;
-  border-radius: 0.35rem;
-}
-
-.languages [aria-current] {
-  background: var(--color-light-blue);
-  color: var(--color-accent);
-}
-
-#menu-toggle {
-  display: none;
-}
-
-#main-nav {
-  width: 100%;
-  border-top: var(--border);
-  justify-content: space-between;
-  gap: 0.5rem;
-  font-weight: 550;
-}
-
-#main-nav:lang(hy) {
-  font-size: 0.92rem;
-}
-
-#main-nav a {
-  padding-block: 1rem;
-  border-bottom: 3px solid transparent;
-  overflow-wrap: anywhere;
-}
-
-#main-nav [aria-current] {
-  color: var(--color-accent);
-  border-color: currentColor;
 }
 
 main {
@@ -177,68 +110,20 @@ h1:lang(hy) {
 }
 
 footer {
+  background: var(--color-white);
   border-top: var(--border);
 }
 
 .footer-inner {
+  display: flex;
+  align-items: center;
   padding-block: 1.3rem;
   justify-content: space-between;
   font-size: 0.925rem;
   font-weight: 600;
 }
 
-@media (max-width: 74rem) {
-  .header-inner {
-    padding-block: 0.875rem;
-    gap: 0.5rem;
-  }
-
-  #menu-toggle:not([hidden]) {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.6rem;
-    background: var(--color-white);
-    border: var(--border);
-    border-radius: 0.35rem;
-    color: inherit;
-    font: inherit;
-    cursor: pointer;
-  }
-
-  #menu-toggle:not([hidden])[aria-expanded="false"] + #main-nav {
-    display: none;
-  }
-
-  #main-nav {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-    gap: 0.25rem;
-    padding-top: 0.5rem;
-  }
-
-  #main-nav a {
-    padding: 0.75rem;
-    border: none;
-    border-left: 3px solid transparent;
-  }
-
-  #main-nav [aria-current] {
-    background: var(--color-light-blue);
-    border-color: currentColor;
-  }
-}
-
 @media (max-width: 32rem) {
-  .languages a {
-    padding-inline: 0.5rem;
-  }
-
-  #menu-toggle:not([hidden]) {
-    font-size: 0;
-    gap: 0;
-  }
-
   h1 {
     font-size: clamp(1.75rem, 7.5vw, 2.25rem);
   }

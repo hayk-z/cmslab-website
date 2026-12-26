@@ -67,7 +67,7 @@
   height: auto;
 }
 
-.section-links, .languages, .join-link {
+.section-links, .languages {
   display: flex;
   align-items: center;
 }
@@ -113,26 +113,6 @@
 
 .section-links a:is(:hover, :focus-visible, [aria-current]) span::after {
   transform: scaleX(1);
-}
-
-.site-header .join-link {
-  justify-content: center;
-  gap: 0.55rem;
-  min-height: 2.75rem;
-  padding: 0.65rem 1.15rem;
-  border-radius: 7px;
-  background: var(--color-accent);
-  color: var(--color-white);
-  font-weight: 600;
-}
-
-.site-header .join-link:is(:hover, :focus-visible, [aria-current]) {
-  background: #194bcc;
-}
-
-.site-header .join-link[aria-current] {
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
 }
 
 .languages {
@@ -223,10 +203,6 @@
   min-height: 3.125rem;
   border-bottom: 1px solid #edf0f5;
   overflow-wrap: anywhere;
-}
-
-#mobile-nav .join-link {
-  margin-top: 1.25rem;
 }
 
 /* Keep the full Armenian labels at 14px with tighter gaps on wide screens. */

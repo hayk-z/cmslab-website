@@ -28,6 +28,7 @@ guidance for future work and implement them only when requested.
 - Support English (`en`, default) and Armenian (`hy`) across the entire site. Route the site root `/` to `/en/`.
 - Mirror every English route under `/hy/` with the same slug. The language switcher should keep visitors on the equivalent page whenever a translation exists.
 - Share layouts across languages. Centralize navigation and interface labels in translation dictionaries. Keep translated content separate from shared scientific data.
+- In both languages, place Join Us between News and Contact on desktop and mobile. Use the same link styling, hover and active underlines as the other sections. Omit button styling and icons.
 - Use UTF-8, set `<html lang="en">` or `<html lang="hy">` as appropriate and provide localized SEO metadata for each page.
 
 ## Required sections

@@ -8,7 +8,7 @@ interface Props extends LocalizedPage {
 
 const { lang, page, mobile = false } = Astro.props;
 const t = translations[lang];
-const sections = navigation.filter((id) => id !== 'joinUs' && (mobile || id !== 'home'));
+const sections = mobile ? navigation : navigation.filter((id) => id !== 'home');
 ---
 
 <nav
@@ -23,10 +23,4 @@ const sections = navigation.filter((id) => id !== 'joinUs' && (mobile || id !== 
       </a>
     ))}
   </div>
-  <a class="join-link" href={pageUrl(lang, 'joinUs')} aria-current={page === 'joinUs' ? 'page' : undefined}>
-    {t.navigation.joinUs}
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M3.5 12.5l9-9M4.5 3.5h8v8" />
-    </svg>
-  </a>
 </nav>

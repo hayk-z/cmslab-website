@@ -1,16 +1,19 @@
 ---
+import { defaultLocale } from '../i18n/locales';
+import { pageUrl, translations } from '../i18n/utils';
+
+const home = pageUrl(defaultLocale, 'home');
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+<!doctype html>
+<html lang={defaultLocale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta http-equiv="refresh" content={`0; url=${home}`} />
+    <title>CMSLab</title>
+  </head>
+  <body>
+    <a href={home}>{translations[defaultLocale].labName}</a>
+  </body>
 </html>

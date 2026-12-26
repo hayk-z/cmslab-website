@@ -1,0 +1,21 @@
+---
+import { locales } from '../i18n/locales';
+import { pageUrl, translations, type LocalizedPage } from '../i18n/utils';
+
+type Props = LocalizedPage;
+const { lang, page } = Astro.props;
+---
+
+<nav class="languages" aria-label={translations[lang].languageSwitcher}>
+  {locales.map((locale) => (
+    <a
+      href={pageUrl(locale, page)}
+      lang={locale}
+      hreflang={locale}
+      aria-label={translations[locale].languageName}
+      aria-current={locale === lang ? 'true' : undefined}
+    >
+      {translations[locale].languageCode}
+    </a>
+  ))}
+</nav>

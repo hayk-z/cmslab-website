@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { languagePaths } from '../../i18n/utils';
+
+export const getStaticPaths = languagePaths;
+const { lang } = Astro.params;
+---
+
+<BaseLayout lang={lang} page="joinUs" />

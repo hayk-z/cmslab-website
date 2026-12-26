@@ -1,5 +1,13 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import { defaultLocale, locales } from './src/i18n/locales.ts';
 
-// https://astro.build/config
-export default defineConfig({});
+export default defineConfig({
+  output: 'static',
+  i18n: {
+    defaultLocale,
+    locales: [...locales],
+    // The root page handles the redirect even on a static file host.
+    routing: { prefixDefaultLocale: true, redirectToDefaultLocale: false },
+  },
+});

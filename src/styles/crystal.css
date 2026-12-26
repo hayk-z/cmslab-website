@@ -1,0 +1,227 @@
+.crystal {
+  width: min(100%, 42rem);
+  min-width: 0;
+  margin: 0;
+  justify-self: end;
+  font-size: 0.9rem;
+}
+
+.crystal-stage {
+  position: relative;
+  height: clamp(24rem, min(38vw, 54vh), 34rem);
+}
+
+.crystal canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.crystal canvas:active {
+  cursor: grabbing;
+}
+
+.crystal-tools {
+  position: absolute;
+  inset: 50% 0 auto auto;
+  transform: translateY(-50%);
+  display: grid;
+  gap: 0.45rem;
+}
+
+.crystal button, .crystal select {
+  color: var(--color-primary);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.crystal-tools button, .crystal select {
+  border: 1px solid #d6e0ed;
+  background: rgb(255 255 255 / 85%);
+}
+
+.crystal-tools button {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  padding: 0;
+}
+
+.crystal-tools button:is(:hover, [aria-pressed="true"]), .crystal select:hover {
+  color: var(--color-accent);
+  border-color: #91b4f8;
+}
+
+.crystal .play-icon, .paused [data-action="rotation"] path:first-child {
+  display: none;
+}
+
+.crystal.paused .play-icon {
+  display: inline;
+}
+
+.crystal-options, .crystal figcaption, .crystal ul, .crystal li, .crystal-source, .configurations {
+  display: flex;
+  align-items: center;
+}
+
+.crystal-options, .crystal figcaption {
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-inline: 5%;
+}
+
+.crystal-options {
+  padding-block: 0.7rem 1.1rem;
+  border-bottom: 1px solid #d2deec;
+}
+
+.crystal ul {
+  gap: 1.1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.crystal li {
+  gap: 0.36rem;
+  font-weight: 550;
+}
+
+.crystal li::before {
+  content: "";
+  background: var(--atom);
+  border-radius: 50%;
+  width: 0.72rem;
+  height: 0.72rem;
+}
+
+.representation {
+  position: relative;
+}
+
+.representation select {
+  appearance: none;
+  padding: 0.53rem 2.3rem 0.53rem 0.8rem;
+  border-radius: 7px;
+  font-size: 0.85rem;
+}
+
+.representation svg {
+  position: absolute;
+  right: 0.7rem;
+  top: calc(50% - 8px);
+  pointer-events: none;
+}
+
+.crystal figcaption {
+  padding-top: 1.2rem;
+}
+
+.crystal-text strong {
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  line-height: 1.35;
+  font-weight: 650;
+}
+
+.crystal-source {
+  gap: 0.2rem 1rem;
+  margin-top: 0.22rem;
+  color: var(--color-text-secondary);
+  flex-wrap: wrap;
+}
+
+.crystal-source a {
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+.configurations {
+  background: #e6edf8;
+  padding: 0.23rem;
+  border-radius: 0.6rem;
+}
+
+.configurations button {
+  border: none;
+  border-radius: 0.42rem;
+  background: transparent;
+  padding: 0.45rem 0.9rem;
+}
+
+.configurations button:hover {
+  color: var(--color-accent);
+}
+
+.configurations [aria-pressed="true"] {
+  background: var(--color-white);
+  color: var(--color-accent);
+  box-shadow: 0 1px 3px rgb(16 35 62 / 12%);
+  font-weight: 650;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.crystal-fallback {
+  position: absolute;
+  inset: 50% 10% auto;
+  transform: translateY(-50%);
+  font-size: 1rem;
+}
+
+.unavailable :is(.crystal-tools, .configurations, .representation, canvas) {
+  display: none;
+}
+
+@media (max-width: 60rem) {
+  .crystal {
+    justify-self: center;
+  }
+
+  .crystal-stage {
+    height: clamp(17rem, 84vw, 30rem);
+  }
+
+  .crystal-options, .crystal figcaption {
+    margin-inline: 0;
+  }
+}
+
+@media (max-width: 36rem) {
+  .crystal-options, .crystal figcaption {
+    justify-content: center;
+    text-align: center;
+    gap: 0.85rem;
+  }
+
+  .crystal-source {
+    justify-content: center;
+    font-size: 0.84rem;
+  }
+
+  .crystal-tools {
+    gap: 0.3rem;
+  }
+
+  .crystal-tools button {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .crystal canvas {
+    width: calc(100% - 2.35rem);
+  }
+}

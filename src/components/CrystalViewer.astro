@@ -1,0 +1,92 @@
+---
+import { colors } from '../crystal/data';
+import type { Locale } from '../i18n/locales';
+import { translations } from '../i18n/utils';
+import '../styles/crystal.css';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = translations[lang].hero;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const tools = [
+  ['rotation', t.pause, 'M8 5v14M16 5v14'],
+  ['reset', t.reset, 'M3 11a9 9 0 1 1 2 7M3 5v6h6'],
+  ['zoomIn', t.zoomIn, 'M5 12h14M12 5v14'],
+  ['zoomOut', t.zoomOut, 'M5 12h14'],
+  ['cell', t.cell, 'M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10'],
+] as const;
+---
+
+<figure class="crystal" aria-label={t.viewer} data-play={t.play} data-pause={t.pause}>
+  <div class="crystal-stage">
+    <canvas tabindex="0" role="img" aria-label={t.viewer} aria-describedby="crystal-help"
+      aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home Space">
+      {t.description}
+    </canvas>
+    <p class="visually-hidden" id="crystal-help">{t.description} {t.help}</p>
+    <p class="crystal-fallback" role="status" hidden>{t.description} {t.unavailable}</p>
+    <noscript><p class="crystal-fallback">{t.description} {t.unavailable}</p></noscript>
+    <div class="crystal-tools">
+      {tools.map(([action, label, path]) => (
+        <button type="button" data-action={action} disabled title={label} aria-label={label}
+          aria-pressed={action === 'cell' ? 'true' : undefined}>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width={action === 'rotation' ? 3 : 1.8} stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+            <path d={path} />
+            {action === 'rotation' && <path class="play-icon" d="M6 4l13 8-13 8Z" stroke="none" fill="currentColor" />}
+          </svg>
+        </button>
+      ))}
+    </div>
+  </div>
+  <div class="crystal-options">
+    <ul aria-label={t.legend}>
+      {Object.entries(colors).map(([symbol, color]) => (
+        <li style={{ '--atom': color }} title={t.elements[symbol as keyof typeof colors]}>
+          {symbol}
+        </li>
+      ))}
+    </ul>
+    <label class="representation">
+      <select aria-label={t.representation} disabled>
+        <option value="polyhedra">{t.polyhedra}</option>
+        <option value="sticks">{t.sticks}</option>
+        <option value="space">{t.space}</option>
+      </select>
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+        <path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </label>
+  </div>
+  <figcaption>
+    <div class="crystal-text">
+      <strong>Li₆PO₅I — {t.material}</strong>
+      <div class="crystal-source">
+        <span>{t.electrolyte}</span>
+        <a href="https://doi.org/10.1021/acsaem.5c03545">{t.publication} <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="configurations" role="group" aria-label={t.configuration}>
+      {['3a/1c', '4a/0c'].map((id, index) => (
+        <button type="button" data-configuration={id} disabled aria-pressed={index === 0 ? 'true' : 'false'}
+          value={`${base}/structures/${id.replace('/', '-')}.json`}>{id}</button>
+      ))}
+    </div>
+  </figcaption>
+</figure>
+
+<script>
+  const nearby = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting || !(entry.target instanceof HTMLElement)) continue;
+      const viewer = entry.target;
+      nearby.unobserve(viewer);
+      import('../crystal/viewer').then(({ mount }) => mount(viewer)).catch(error => {
+        console.error('Unable to load crystal viewer', error);
+        viewer.classList.add('unavailable');
+        viewer.querySelector<HTMLElement>('.crystal-fallback')!.hidden = false;
+      });
+    }
+  }, { rootMargin: '160px' });
+  document.querySelectorAll('.crystal').forEach(viewer => nearby.observe(viewer));
+</script>

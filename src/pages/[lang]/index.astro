@@ -1,9 +1,30 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { languagePaths } from '../../i18n/utils';
+import CrystalViewer from '../../components/CrystalViewer.astro';
+import { languagePaths, pageUrl, translations } from '../../i18n/utils';
+import '../../styles/hero.css';
 
 export const getStaticPaths = languagePaths;
 const { lang } = Astro.params;
+const t = translations[lang];
 ---
 
-<BaseLayout lang={lang} page="home" />
+<BaseLayout lang={lang} page="home">
+  <section class="hero" aria-labelledby="lab-name">
+    <div class="hero-copy">
+      <p class="eyebrow">{t.hero.university}</p>
+      <h1 id="lab-name">{t.labName}</h1>
+      <p class="introduction">{t.hero.intro}</p>
+      <div class="hero-links">
+        <a class="primary" href={pageUrl(lang, 'research')}>{t.hero.explore}</a>
+        <a href={pageUrl(lang, 'publications')}>
+          {t.navigation.publications}
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 10h15m-6-6 6 6-6 6" />
+          </svg>
+        </a>
+      </div>
+    </div>
+    <CrystalViewer lang={lang} />
+  </section>
+</BaseLayout>

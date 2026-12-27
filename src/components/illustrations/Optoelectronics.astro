@@ -1,0 +1,38 @@
+---
+import AtomGradient from './AtomGradient.astro';
+const sites = [0, 1, 2, 3].flatMap(i =>
+  [0, 1, 2, 3].map(j => ({ x: 28 * i, y: 7 * i + 30 * j })));
+---
+
+<defs>
+  <AtomGradient id="optical-atom" />
+  <g id="optical-plane">
+    <path d="M0 0l84 21M0 30l84 21M0 60l84 21M0 90l84 21M0 0v90M28 7v90M56 14v90M84 21v90"
+      stroke="#9074cb" fill="none" stroke-width="1.5" />
+    {sites.map(({ x, y }) => <circle cx={x} cy={y} r="5.5" fill="url(#optical-atom)" />)}
+  </g>
+  <path id="optical-cycle" d="M0 0C11-48 22-48 33 0S55 48 66 0" />
+  <g id="optical-wave">
+    <use href="#optical-cycle" />
+    <use href="#optical-cycle" x="66" />
+  </g>
+</defs>
+<path d="M26 102H375m-7-5 7 5-7 5" fill="none" stroke="#7665ad" stroke-width="1.5" opacity=".65" />
+<g transform="translate(158 60)">
+  <path d="M0 0l44-30 84 21-44 30Z" fill="#dfd1ff" />
+  <path d="M84 21l44-30v90l-44 30Z" fill="#d6c4ff" />
+  <use href="#optical-plane" x="44" y="-30" opacity=".55" />
+  {sites.map(({ x, y }) => <path d={`M${x} ${y}l44-30`} stroke="#9679d1" stroke-width="1.5" opacity=".7" />)}
+  <use href="#optical-plane" x="22" y="-15" opacity=".72" />
+  <use href="#optical-plane" />
+</g>
+<g fill="none" stroke-width="3.2" stroke-linecap="round">
+  <g stroke="#408def" stroke-width="2.3" transform="translate(26 102) matrix(1 0 -.45 .38 0 0)">
+    <use href="#optical-wave" />
+  </g>
+  <g stroke="currentColor">
+    <use href="#optical-wave" x="26" y="102" />
+    <use href="#optical-wave" transform="translate(158 102) scale(.65 .5)" opacity=".55" />
+    <use href="#optical-wave" transform="translate(244 102) scale(.88 .72)" />
+  </g>
+</g>

@@ -1,0 +1,23 @@
+---
+import AtomGradient from './AtomGradient.astro';
+const spins = [0, 1, 2].flatMap(j =>
+  [0, 1, 2, 3, 4].map(i => ({
+    x: 114 + 54 * i - 22 * j,
+    y: 50 + 7 * i + 36 * j,
+    up: (i + j) % 2 === 0,
+  })));
+---
+
+<defs>
+  <AtomGradient id="spin-up" />
+  <AtomGradient id="spin-down" color="#416092" />
+  <path id="spin-vector" d="M-2.5-8v-17H-8L0-38l8 13H2.5v17Z" />
+</defs>
+<path d="M114 50l216 28M92 86l216 28M70 122l216 28M114 50l-44 72M168 57l-44 72M222 64l-44 72M276 71l-44 72M330 78l-44 72"
+  fill="none" stroke="#91a2bd" stroke-width="2.2" />
+{spins.map(({ x, y, up }) => (
+  <g transform={`translate(${x} ${y})`}>
+    <use href="#spin-vector" transform={up ? undefined : 'rotate(180)'} fill={up ? 'currentColor' : '#416092'} />
+    <circle r="10" fill={up ? 'url(#spin-up)' : 'url(#spin-down)'} />
+  </g>
+))}

@@ -1,0 +1,39 @@
+---
+import AtomGradient from './AtomGradient.astro';
+
+// Flat-top hexagons share integer vertex keys. Project only after constructing
+// the sheet so all three layers have identical bonds and atomic positions.
+const points = new Map<string, string>();
+const corners = [[2, 0], [1, 1], [-1, 1], [-2, 0], [-1, -1], [1, -1]];
+const rings: string[] = [];
+for (let column = -3; column <= 3; column++) {
+  for (let row = -3; row <= 3; row++) {
+    if ((column + row) % 2) continue;
+    const ring = corners.map(([dx, dy]) => {
+      const u = 3 * column + dx;
+      const v = row + dy;
+      const x = u * 10;
+      const y = v * 10 * Math.sqrt(3);
+      const point = `${(x - 0.58 * y).toFixed(2)},${(0.2 * x + 0.43 * y).toFixed(2)}`;
+      points.set(`${u},${v}`, point);
+      return point;
+    });
+    rings.push('M' + ring.join(' ') + 'Z');
+  }
+}
+---
+
+<defs>
+  <AtomGradient id="sheet-carbon" />
+  <g id="honeycomb">
+    <path d={rings.join('')} fill="#e9f4ff" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" />
+    {Array.from(points.values(), point => (
+      <circle transform={`translate(${point})`} r="3.45" fill="url(#sheet-carbon)" />
+    ))}
+  </g>
+</defs>
+<g transform="translate(200 100)">
+  <use href="#honeycomb" y="40" opacity=".57" />
+  <use href="#honeycomb" opacity=".78" />
+  <use href="#honeycomb" y="-40" />
+</g>

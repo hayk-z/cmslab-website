@@ -1,21 +1,26 @@
 main.home {
-  display: grid;
-  align-items: center;
+  padding-block: 0;
+}
+
+.hero-band {
   padding-block: clamp(2rem, 5vh, 5rem);
   background: radial-gradient(ellipse 43% 70% at 73% 43%, #e4efff, transparent 96%), var(--color-background);
 }
 
-.hero, .hero :lang(hy) {
+.home-inner, .home-inner :lang(hy) {
   font-family: "CMSLab Inter", "CMSLab Armenian", system-ui, sans-serif;
+}
+
+.home-inner {
+  width: min(100%, 1440px);
+  margin-inline: auto;
+  padding-inline: clamp(2rem, 3.5vw, 3.5rem);
 }
 
 .hero {
   display: grid;
   grid-template-columns: 45fr 55fr;
   align-items: center;
-  width: min(100%, 1440px);
-  margin-inline: auto;
-  padding-inline: clamp(2rem, 3.5vw, 3.5rem);
 }
 
 .hero-copy {
@@ -81,15 +86,18 @@ main.home {
 }
 
 @media (max-width: 60rem) {
-  main.home {
+  .hero-band {
     background: radial-gradient(ellipse 74% 40% at 50% 70%, #e4efff, transparent 96%), var(--color-background);
     padding-block: 3rem;
+  }
+
+  .home-inner {
+    padding-inline: clamp(1.25rem, 5vw, 3rem);
   }
 
   .hero {
     grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
-    padding-inline: clamp(1.25rem, 5vw, 3rem);
   }
 
   .hero-copy {

@@ -1,0 +1,70 @@
+---
+import { researchAreas } from '../data/researchAreas';
+import type { Locale } from '../i18n/locales';
+import { translations } from '../i18n/utils';
+import ResearchCard from './ResearchCard.astro';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+---
+
+<section id="research-areas" aria-labelledby="research-heading">
+  <div class="home-inner">
+    <h2 id="research-heading">{translations[lang].navigation.research}</h2>
+    <div class="research-grid">
+      {researchAreas.map(area => <ResearchCard area={area} lang={lang} />)}
+    </div>
+  </div>
+</section>
+
+<style>
+  #research-areas {
+    padding-block: clamp(3.75rem, 6vw, 6rem) clamp(4rem, 7vw, 7rem);
+    background: var(--color-white);
+    scroll-margin-top: 6rem;
+  }
+
+  h2 {
+    margin: 0 0 clamp(2rem, 3.5vw, 3rem);
+    text-align: center;
+    font-size: clamp(2rem, 3.45vw, 2.875rem);
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+
+  h2:lang(hy) {
+    font-size: clamp(1.45rem, 3.1vw, 2.6rem);
+    letter-spacing: -0.015em;
+    line-height: 1.35;
+  }
+
+  h2::after {
+    content: '';
+    display: block;
+    margin: 1rem auto 0;
+    width: 3rem;
+    height: 3px;
+    background: var(--color-accent);
+  }
+
+  .research-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    --card-width: calc((100% - 3rem) / 3);
+  }
+
+  @media (max-width: 64rem) {
+    .research-grid {
+      --card-width: calc((100% - 1.5rem) / 2);
+    }
+  }
+
+  @media (max-width: 42rem) {
+    .research-grid {
+      --card-width: 100%;
+    }
+  }
+</style>

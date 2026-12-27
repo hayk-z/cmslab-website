@@ -1,0 +1,11 @@
+---
+interface Props { id: string; color?: string }
+const { id, color = 'currentColor' } = Astro.props;
+---
+
+<radialGradient id={id} cx="32%" cy="24%" r="78%" color={color}>
+  <stop stop-color="color-mix(in srgb, currentColor 25%, white)" />
+  <stop offset=".32" stop-color="color-mix(in srgb, currentColor 75%, white)" />
+  <stop offset=".67" stop-color="currentColor" />
+  <stop offset="1" stop-color="color-mix(in srgb, currentColor 68%, #10233e)" />
+</radialGradient>

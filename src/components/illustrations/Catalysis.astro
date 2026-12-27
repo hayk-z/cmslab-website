@@ -1,0 +1,37 @@
+---
+import AtomGradient from './AtomGradient.astro';
+const sites = Array.from({ length: 7 }, (_, i) => i);
+---
+
+<defs>
+  <AtomGradient id="catalyst-metal" />
+  <AtomGradient id="catalyst-oxygen" color="#e54b41" />
+  <AtomGradient id="catalyst-hydrogen" color="#dae4ed" />
+  <g id="catalyst-row">
+    {sites.map(i => <circle cx={31 * i} cy={i * 3} r="15.5" fill="url(#catalyst-metal)" />)}
+  </g>
+  <g id="catalyst-layer">
+    <use href="#catalyst-row" x="34" y="-30" />
+    <use href="#catalyst-row" x="17" y="-15" />
+    <use href="#catalyst-row" />
+  </g>
+  <circle id="hydrogen" r="10.5" fill="url(#catalyst-hydrogen)" stroke="#859ab0" stroke-width=".75" />
+</defs>
+<g transform="translate(90 115)">
+  <use href="#catalyst-layer" y="35" opacity=".65" />
+  <use href="#catalyst-layer" x="-6" y="17.5" opacity=".84" />
+  <use href="#catalyst-layer" />
+</g>
+<g stroke="#92512b" stroke-dasharray="3 4" stroke-width="2.4" stroke-linecap="round">
+  <path d="M138 63v30M215 91v20M280 81v16" />
+</g>
+<g stroke="#8292a8" stroke-width="6" stroke-linecap="round">
+  <path d="M115 33l23 19 23-19M232 37l24-6" fill="none" />
+</g>
+<circle cx="138" cy="52" r="15" fill="url(#catalyst-oxygen)" />
+<use href="#hydrogen" x="115" y="33" />
+<use href="#hydrogen" x="161" y="33" />
+<use href="#hydrogen" x="232" y="37" />
+<use href="#hydrogen" x="256" y="31" />
+<use href="#hydrogen" x="215" y="82" />
+<use href="#hydrogen" x="280" y="73" />

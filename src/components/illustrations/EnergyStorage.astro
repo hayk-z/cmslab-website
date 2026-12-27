@@ -1,0 +1,34 @@
+---
+import AtomGradient from './AtomGradient.astro';
+const sites = [0, 1, 2].flatMap(layer =>
+  [0, 1, 2, 3].map(column => ({ x: 62 * column, y: 9 * column + 51 * layer })));
+---
+
+<defs>
+  <AtomGradient id="storage-frame" color="#648e9d" />
+  <AtomGradient id="storage-ion" />
+  <g id="storage-plane">
+    <path d="M0 0l186 27M0 51l186 27M0 102l186 27M0 0v102M62 9v102M124 18v102M186 27v102"
+      stroke="#6895a2" stroke-width="1.8" fill="none" />
+    {sites.map(({ x, y }) => <circle cx={x} cy={y} r="5.5" fill="url(#storage-frame)" />)}
+  </g>
+  <g id="storage-li">
+    <circle r="15" fill="url(#storage-ion)" />
+    <text x="0" y="5" text-anchor="middle" fill="white" font-size="13" font-weight="650">Li⁺</text>
+  </g>
+  <path id="migration" d="M120 126C156 126 145 68 187 85S237 119 270 81" fill="none" />
+</defs>
+<g transform="translate(144 18)">
+  {sites.map(({ x, y }) => (
+    <path d={`M${x} ${y}l-74 36`} stroke="#78a5ad" stroke-width="1.7" opacity=".7" />
+  ))}
+  <use href="#storage-plane" opacity=".58" />
+  <use href="#storage-plane" x="-37" y="18" opacity=".78" />
+  <use href="#storage-plane" x="-74" y="36" />
+</g>
+<circle cx="281" cy="74" r="14" fill="#f3fffa" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3" />
+<use href="#migration" stroke="white" stroke-width="6" opacity=".9" />
+<use href="#migration" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round" />
+<path d="M273 77l-5 15-3-7-8-1Z" fill="currentColor" />
+<use href="#storage-li" x="120" y="126" />
+<use href="#storage-li" x="187" y="85" />

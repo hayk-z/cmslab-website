@@ -1,0 +1,126 @@
+---
+import type { ResearchArea } from '../data/researchAreas';
+import type { Locale } from '../i18n/locales';
+import { pageUrl, translations } from '../i18n/utils';
+import EnergyStorage from './illustrations/EnergyStorage.astro';
+import TwoDimensional from './illustrations/TwoDimensional.astro';
+import Optoelectronics from './illustrations/Optoelectronics.astro';
+import Catalysis from './illustrations/Catalysis.astro';
+import Magnetism from './illustrations/Magnetism.astro';
+
+interface Props { area: ResearchArea; lang: Locale }
+const { area, lang } = Astro.props;
+const t = translations[lang];
+const copy = t.researchAreas[area.translationKey];
+const Illustration = { EnergyStorage, TwoDimensional, Optoelectronics, Catalysis, Magnetism }[area.illustration];
+---
+
+<article style={{ '--accent': area.accent }}>
+  <svg class="diagram" viewBox="0 0 400 200" role="img" aria-label={copy.diagram}>
+    <Illustration />
+  </svg>
+  <div class="copy">
+    <h3 id={area.id}>{copy.title}</h3>
+    <p>{copy.description}</p>
+    <a href={`${pageUrl(lang, 'research')}#${area.slug}`} aria-labelledby={`learn-${area.id} ${area.id}`}>
+      <span id={`learn-${area.id}`}>{t.learnMore}</span>
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M2 10h15m-6-6 6 6-6 6" />
+      </svg>
+    </a>
+  </div>
+</article>
+
+<style>
+  article {
+    position: relative;
+    flex: 0 0 var(--card-width);
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--color-white);
+    border: var(--border);
+    border-radius: 14px;
+  }
+
+  .diagram {
+    width: 100%;
+    height: clamp(180px, 15vw, 220px);
+    border-radius: 13px 13px 0 0;
+    color: var(--accent);
+    background: radial-gradient(ellipse at center, color-mix(in srgb, var(--accent) 10%, white), color-mix(in srgb, var(--accent) 4%, white));
+  }
+
+  .copy {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: clamp(1.25rem, 2vw, 1.875rem);
+  }
+
+  h3 {
+    margin: 0;
+    line-height: 1.3;
+    font-size: clamp(1.22rem, 1.65vw, 1.5rem);
+    letter-spacing: -0.03em;
+    font-weight: 650;
+    text-wrap: balance;
+  }
+
+  h3:lang(hy) {
+    font-size: clamp(1.12rem, 1.45vw, 1.35rem);
+    line-height: 1.45;
+    letter-spacing: normal;
+  }
+
+  p {
+    color: var(--color-text-secondary);
+    font-size: 1rem;
+    line-height: 1.65;
+    margin: 0.85rem 0 1.4rem;
+    text-wrap: pretty;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: auto;
+    font-size: 0.94rem;
+    color: var(--color-accent);
+    font-weight: 600;
+    scroll-margin-top: 7rem;
+  }
+
+  /* One focusable link with a pointer target covering the entire card. */
+  a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+  }
+
+  article:is(:hover, :focus-within) {
+    border-color: #97b6f6;
+    box-shadow: 0 10px 28px rgb(16 35 62 / 8%);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    article {
+      transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    a svg {
+      transition: transform 180ms ease;
+    }
+
+    article:is(:hover, :focus-within) {
+      transform: translateY(-4px);
+    }
+
+    article:is(:hover, :focus-within) a svg {
+      transform: translateX(4px);
+    }
+  }
+</style>

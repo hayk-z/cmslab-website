@@ -1,9 +1,57 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { languagePaths } from '../../i18n/utils';
+import { researchAreas } from '../../data/researchAreas';
+import { languagePaths, translations } from '../../i18n/utils';
 
 export const getStaticPaths = languagePaths;
 const { lang } = Astro.params;
+const copy = translations[lang].researchAreas;
 ---
 
-<BaseLayout lang={lang} page="research" />
+<BaseLayout lang={lang} page="research">
+  <div class="research-list">
+    {researchAreas.map(({ slug, translationKey }) => (
+      <section id={slug} aria-labelledby={`${slug}-title`} tabindex="-1">
+        <h2 id={`${slug}-title`}>{copy[translationKey].title}</h2>
+        <p>{copy[translationKey].description}</p>
+      </section>
+    ))}
+  </div>
+</BaseLayout>
+
+<style>
+  .research-list {
+    max-width: 54rem;
+    margin-top: 3rem;
+  }
+
+  section {
+    scroll-margin-top: 7rem;
+    padding-block: 2rem;
+    border-top: var(--border);
+  }
+
+  section:target {
+    border-color: var(--color-accent);
+  }
+
+  section:target h2 {
+    color: var(--color-accent);
+  }
+
+  h2, p {
+    font-family: "CMSLab Inter", "CMSLab Armenian", system-ui, sans-serif;
+    margin: 0;
+  }
+
+  h2 {
+    font-size: clamp(1.3rem, 2.25vw, 1.8rem);
+    line-height: 1.4;
+  }
+
+  p {
+    margin-top: 0.75rem;
+    font-size: 1.075rem;
+    color: var(--color-text-secondary);
+  }
+</style>

@@ -1,4 +1,5 @@
 import type { PageId } from '../navigation';
+import type { ResearchCopy } from '../data/researchAreas';
 
 export const en = {
   labName: 'Computational Materials Science Laboratory',
@@ -45,8 +46,36 @@ export const en = {
     description: 'One cell contains 24 Li, 4 P, 20 O and 4 I atoms, with four PO₄ tetrahedra and four oxygen sites outside them.',
     unavailable: 'Interactive 3D is unavailable. See the publication for structure details.',
   },
-  placeholders: {
-    research: 'An overview of our research areas will appear here.',
+  learnMore: 'Learn more',
+  researchAreas: {
+    energyStorage: {
+      title: 'Energy Storage Materials',
+      description: 'Computational discovery and characterization of electrode materials and solid-state electrolytes for next-generation batteries.',
+      diagram: 'Schematic lithium-ion migration path between sites in a crystal framework.',
+    },
+    twoDimensional: {
+      title: 'Two-Dimensional Materials',
+      description: 'Exploring the structural, electronic and mechanical properties of atomically thin materials and van der Waals heterostructures.',
+      diagram: 'Schematic stack of three honeycomb atomic layers.',
+    },
+    optoelectronics: {
+      title: 'Optoelectronics & Photonic Materials',
+      description: 'Investigating light–matter interactions, electronic structures and optical properties for optoelectronic and photovoltaic applications.',
+      diagram: 'Schematic electromagnetic wave passing through a crystal lattice.',
+    },
+    catalysis: {
+      title: 'Catalysis & Sustainable Energy',
+      description: 'Designing efficient catalysts for hydrogen production, water splitting and sustainable energy conversion.',
+      diagram: 'Schematic catalyst surface with adsorbed hydrogen and a water molecule.',
+    },
+    magnetism: {
+      title: 'Magnetism',
+      description: 'Investigating magnetic ordering, exchange interactions and frustrated magnetic systems using first-principles calculations and machine learning.',
+      diagram: 'Schematic lattice with alternating upward and downward spins.',
+    },
+  } satisfies ResearchCopy,
+  summaries: {
+    research: 'Explore our work on energy storage, two-dimensional materials, optoelectronics and photonics, catalysis, and magnetism.',
     people: 'We’re preparing profiles of our team members.',
     publications: 'The laboratory’s publication list will appear here.',
     projects: 'We’re preparing an overview of our projects.',

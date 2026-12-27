@@ -22,7 +22,7 @@ const url = (locale: Locale) => {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
     <title>{title} | {home ? t.labName : 'CMSLab'}</title>
-    <meta name="description" content={home ? t.hero.intro : `${title} — ${t.labName} | ${t.placeholders[page]}`} />
+    <meta name="description" content={home ? t.hero.intro : `${title} — ${t.labName} | ${t.summaries[page]}`} />
     {Astro.site && <link rel="canonical" href={url(lang)} />}
     {locales.map((locale) => (
       <link rel="alternate" hreflang={locale} href={url(locale)} />
@@ -36,7 +36,7 @@ const url = (locale: Locale) => {
         <>
           <p class="eyebrow">CMSLab</p>
           <h1>{title}</h1>
-          <slot><p class="placeholder">{t.placeholders[page]}</p></slot>
+          <slot><p class="placeholder">{t.summaries[page]}</p></slot>
         </>
       )}
     </main>

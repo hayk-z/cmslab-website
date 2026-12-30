@@ -22,6 +22,7 @@ export interface PublicationIndex {
 }
 
 export interface IndexedPublication extends Publication {
+  yearNumber: number;
   authorIds: string[];
   areas: ResearchArea['slug'][];
 }
@@ -35,6 +36,9 @@ export function aliasKey(name: string) {
 // Both the maintenance command and static pages validate the same relationships.
 export function attachIndex(papers: Publication[], index: PublicationIndex, areas: ResearchArea[]): IndexedPublication[] {
   const validAreas = new Map(areas.map(area => [String(area.slug), area.slug]));
+  // Count the entire bibliography before any category, area or author selection.
+  const remaining = new Map<number, number>();
+  for (const { year } of papers) remaining.set(year, (remaining.get(year) ?? 0) + 1);
   return papers.map(paper => {
     const key = paper.key;
     const entry = index.publications[key];
@@ -64,6 +68,8 @@ export function attachIndex(papers: Publication[], index: PublicationIndex, area
       if (!area) throw new Error(`${key}: unknown research area "${slug}"`);
       return area;
     });
-    return { ...paper, authorIds: entry.authorIds, areas: slugs };
+    const yearNumber = remaining.get(paper.year)!;
+    remaining.set(paper.year, yearNumber - 1);
+    return { ...paper, yearNumber, authorIds: entry.authorIds, areas: slugs };
   });
 }

@@ -11,9 +11,9 @@ const years = new Set(papers.map(p => p.year));
 <div class="year-list">
   {Array.from(years, year => (
     <section data-year={year}>
-      <h2>{year}</h2>
+      <h2 class="publication-year">{year}</h2>
       <div>
-        {papers.filter(p => p.year === year).map(paper => <PublicationItem {paper} {lang} />)}
+        {papers.filter(p => p.year === year).map(paper => <PublicationItem {paper} {lang} showNumber />)}
       </div>
     </section>
   ))}

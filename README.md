@@ -15,6 +15,12 @@
 - For a corrected byline or DOI, reconcile the corresponding index entry manually. Investigate retained unmatched keys before deleting or renaming them. The update command never edits BibTeX.
 - Share filtered views using `q`, `year`, `author` (ID), `area` (slug) and `sort` (`oldest` or `newest`). For example, `/en/publications/?author=zakaryan-hayk-a&area=energy-storage`. The language switch retains the filters.
 
+## Laboratory author filter
+
+Add confirmed members to `src/data/labMembers.ts` using their exact `authorId` from the publication index. Supply the full `nameEn`, sorting `surname`, and verified `nameHy`, `position` and `profileUrl` when available. English is the fallback for an unavailable Armenian name. Set both `active` and `showInPublicationFilter` to true to display a member. Set the visibility flag to false to hide a member, or mark a former member inactive. Keep the author index and historical citations intact.
+
+The selector counts every publication for each member, including pre-lab work. General search covers all authors. Reference numbers descend independently within each year and remain fixed when filtering. The Optical and Photovoltaic Materials area retains the slug `optoelectronics-photonics`.
+
 ## Commands
 
 | Command                   | Action                                           |

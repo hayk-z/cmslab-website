@@ -12,10 +12,11 @@ function normalize(text: string) {
 }
 
 const nameKey = (name: string) => normalize(name).replace(/[.,\s]/g, '').replaceAll('’', "'");
-const names = new Map(Array.from(form.querySelectorAll<HTMLOptionElement>('[data-aliases]'), option => {
-  const label = option.textContent;
+// Search remains independent of the member-only selector.
+const searchNames: Record<string, string[]> = JSON.parse(form.dataset.searchNames!);
+const names = new Map(Object.entries(searchNames).map(([id, [label, ...aliases]]) => {
   const short = label.replace(/\b[A-Z]\.\s+/g, '');
-  return [option.value, nameKey([label, short, option.dataset.aliases].join('|'))];
+  return [id, nameKey([label, short, ...aliases].join('|'))];
 }));
 const index = Array.from(catalog.querySelectorAll<HTMLElement>('.publication'), row => {
   const authors = row.dataset.authors!.split(' ');
@@ -88,6 +89,12 @@ function filter(changed = true) {
 
 function restore() {
   const search = new URLSearchParams(location.search);
+  // Keep old links to collaborators useful without adding them to the roster.
+  const id = search.get('author');
+  const selector = form.querySelector<HTMLSelectElement>('[name=author]')!;
+  if (id && Object.hasOwn(searchNames, id) && !Array.from(selector.options).some(o => o.value === id)) {
+    if (!search.has('q') && !search.has('query')) search.set('q', searchNames[id][0]);
+  }
   for (const [field, key] of Object.entries(params)) {
     const control = form.elements.namedItem(field) as HTMLInputElement | HTMLSelectElement;
     control.value = search.get(key) ?? search.get(field) ?? '';

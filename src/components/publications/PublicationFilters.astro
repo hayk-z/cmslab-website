@@ -1,5 +1,6 @@
 ---
 import { authors, papers } from '../../data/publications';
+import { publicationMembers } from '../../data/labMembers';
 import { researchAreas } from '../../data/researchAreas';
 import type { Locale } from '../../i18n/locales';
 import { translations } from '../../i18n/utils';
@@ -8,11 +9,16 @@ interface Props { lang: Locale }
 const { lang } = Astro.props;
 const t = translations[lang].publications;
 const years = [...new Set(papers.map(p => p.year))];
-const authorIds = [...new Set(papers.flatMap(p => p.authorIds))]
-  .sort((a, b) => authors[a].label.localeCompare(authors[b].label, 'en'));
+const members = publicationMembers(papers);
+const searchNames = Object.fromEntries(Object.entries(authors).map(([id, author]) =>
+  [id, [author.label, ...author.aliases]]));
+for (const member of members) {
+  searchNames[member.authorId].push(member.nameEn);
+  if (member.nameHy) searchNames[member.authorId].push(member.nameHy);
+}
 ---
 
-<form id="publication-filters" role="search" hidden>
+<form id="publication-filters" role="search" hidden data-search-names={JSON.stringify(searchNames)}>
   <label class="search">
     {t.search}
     <input type="search" name="query" placeholder={t.placeholder} />
@@ -26,10 +32,10 @@ const authorIds = [...new Set(papers.flatMap(p => p.authorIds))]
   </label>
   <label>
     {t.author}
-    <select name="author">
-      <option value="">{t.allAuthors}</option>
-      {authorIds.map(id => (
-        <option value={id} data-aliases={authors[id].aliases.join('|')}>{authors[id].label}</option>
+    <select name="author" disabled={!members.length}>
+      <option value="">{t.allMembers}</option>
+      {members.map(member => (
+        <option value={member.authorId}>{lang === 'hy' ? member.nameHy ?? member.nameEn : member.nameEn} ({member.count})</option>
       ))}
     </select>
   </label>
@@ -104,11 +110,17 @@ const authorIds = [...new Set(papers.flatMap(p => p.authorIds))]
     font-size: 0.92rem;
   }
   button:hover { background: var(--color-light-blue); }
-  @media (max-width: 65rem) {
+  @media (max-width: 72rem) {
     form:not([hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .search, label:has([name="area"]) { grid-column: 1 / -1; }
+    label:has([name="author"]):lang(hy) { grid-column: 1 / -1; }
+    label:has([name="year"]):lang(hy) { grid-column: 1 / -1; }
   }
   @media (max-width: 38rem) {
     form:not([hidden]) { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+  }
+  @media (max-width: 26rem) {
+    form:not([hidden]):lang(hy) { padding-inline: 0.5rem; }
+    select:lang(hy) { font-size: clamp(0.8rem, 4vw, 1rem); padding-inline: 0.25rem; }
   }
 </style>

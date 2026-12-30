@@ -102,6 +102,21 @@ h1:lang(hy) {
   line-height: 1.35;
 }
 
+.publication-year, .publication-number {
+  white-space: nowrap;
+  word-break: normal;
+  overflow-wrap: normal;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.publication-number {
+  color: var(--color-accent);
+  font-weight: 550;
+  min-width: 2.6ch;
+  text-align: right;
+}
+
 .placeholder {
   margin: 1.5rem 0 0;
   max-width: 42rem;

@@ -59,8 +59,8 @@ export const en = {
       diagram: 'Schematic stack of three honeycomb atomic layers.',
     },
     optoelectronics: {
-      title: 'Optoelectronics & Photonic Materials',
-      description: 'Investigating light–matter interactions, electronic structures and optical properties for optoelectronic and photovoltaic applications.',
+      title: 'Optical and Photovoltaic Materials',
+      description: 'Investigating the optical properties of materials, light–matter interactions, luminescence and photovoltaic energy conversion through computational modeling.',
       diagram: 'Schematic electromagnetic wave passing through a crystal lattice.',
     },
     catalysis: {
@@ -86,7 +86,7 @@ export const en = {
     author: 'Author',
     area: 'Research area',
     allYears: 'All years',
-    allAuthors: 'All authors',
+    allMembers: 'All Lab Members',
     allAreas: 'All research areas',
     sort: 'Sort by',
     newest: 'Newest first',
@@ -102,7 +102,7 @@ export const en = {
     downloadAll: 'Download complete bibliography',
   },
   summaries: {
-    research: 'Explore our work on energy storage, two-dimensional materials, optoelectronics and photonics, catalysis, and magnetism.',
+    research: 'Explore our work on energy storage, two-dimensional materials, optical and photovoltaic materials, catalysis, and magnetism.',
     people: 'We’re preparing profiles of our team members.',
     publications: 'Browse publications by year and author, search by title, journal or DOI, and download BibTeX citations.',
     projects: 'We’re preparing an overview of our projects.',

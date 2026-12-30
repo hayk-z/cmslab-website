@@ -64,3 +64,28 @@ test('unexpected changes never replace a reviewed record', () => {
   assert.throws(() => updateIndex(source.replace(lithium.key, 'renamed'), current), /already indexed/);
   assert.throws(() => updateIndex(source + lithium.bibtex.replace(lithium.key, 'extra'), current), /Duplicate DOI/);
 });
+
+test('year numbers are assigned before category and topic selections', () => {
+  for (const year of new Set(indexed.map(p => p.year))) {
+    const group = indexed.filter(p => p.year === year);
+    assert.deepEqual(group.map(p => p.yearNumber), group.map((_, i) => group.length - i));
+  }
+  const year = indexed.filter(p => p.year === lithium.year);
+  assert.equal(lithium.yearNumber, year.length - year.indexOf(lithium));
+});
+
+test('a roster fixture restricts filters without restricting historical counts', async () => {
+  const { publicationMembers } = await import('../src/data/labMembers.ts');
+  const fixture = [
+    { authorId: 'b', surname: 'B', active: true, showInPublicationFilter: true },
+    { authorId: 'a', surname: 'A', active: true, showInPublicationFilter: true },
+    { authorId: 'c', surname: 'C', active: false, showInPublicationFilter: true },
+    { authorId: 'd', surname: 'D', active: true, showInPublicationFilter: false },
+  ];
+  const papers = [
+    { category: 'cmslab', authorIds: ['a', 'b', 'c', 'd', 'external'] },
+    { category: 'pre-lab', authorIds: ['a'] },
+  ];
+  assert.deepEqual(publicationMembers(papers, fixture).map(m => [m.authorId, m.count]), [['a', 2], ['b', 1]]);
+  assert.throws(() => publicationMembers(papers, [...fixture, fixture[0]]), /Duplicate/);
+});

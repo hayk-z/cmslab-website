@@ -82,6 +82,8 @@ illustrations. Start with these adjustable CSS tokens.
 
 - Keep code readable and maintainable. Use descriptive file and variable names and document important architectural decisions.
 - Preserve unrelated files. Explain significant changes and report errors.
+- Integrate all sections into this existing Astro project and use a single development server at `http://localhost:4321`. Check its status before starting it and reuse the running server whenever possible. Never start a separate server for a section or silently switch ports. If another application owns port 4321, report the conflict.
+- After a change, verify the actual content on localhost in both languages. For a new content collection, check visible records and individual routes. If the running server has an outdated collection, restart it from the project root and repeat the live checks.
 - Start the dev server in background mode. Use the project's npm script to run the local Astro CLI.
 - Run `npm run build` after meaningful code changes.
 

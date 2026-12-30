@@ -9,6 +9,10 @@ const { person, lang, variant = 'card' } = Astro.props;
 const profile = variant === 'profile';
 const Heading = profile ? 'h1' : 'h3';
 const name = person.name[lang];
+const biography = person.biography?.[lang]?.trim();
+const introduction = variant === 'card'
+  ? new Intl.Segmenter(lang, { granularity: 'sentence' }).segment(biography ?? '').containing(0)?.segment
+  : biography;
 const url = pageUrl(lang, 'people', person.slug);
 ---
 <article class:list={['person-card', variant]}>
@@ -19,7 +23,7 @@ const url = pageUrl(lang, 'people', person.slug);
     <Heading>{name}</Heading>
     {person.position?.[lang] && <p class="position">{person.position[lang]}</p>}
     {variant !== 'card' && person.degree?.[lang] && <p>{person.degree[lang]}</p>}
-    {variant === 'head' && person.biography?.[lang] && <p>{person.biography[lang]}</p>}
+    {!profile && introduction && <p>{introduction}</p>}
     {variant !== 'card' && person.email && <a href={'mailto:' + person.email}>{person.email}</a>}
     {variant === 'card' && <ResearchTags {lang} areas={person.researchAreas} />}
     <AcademicLinks profiles={person.profiles} />

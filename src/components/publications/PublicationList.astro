@@ -1,9 +1,9 @@
 ---
 import type { Locale } from '../../i18n/locales';
-import type { Publication } from '../../lib/publications';
+import type { IndexedPublication } from '../../lib/publicationIndex';
 import PublicationItem from './PublicationItem.astro';
 
-interface Props { lang: Locale; papers: Publication[] }
+interface Props { lang: Locale; papers: IndexedPublication[] }
 const { lang, papers } = Astro.props;
 const years = new Set(papers.map(p => p.year));
 ---

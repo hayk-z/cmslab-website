@@ -1,14 +1,11 @@
-import type { ResearchAreaId } from './researchAreas';
-
 export interface PublicationMetadata {
-  areas?: ResearchAreaId[];
   pdfUrl?: string;
   // Exact title fragments in reading order, with explicit subscript and superscript groups.
   formulas?: string[];
 }
 
 export const publicationMetadata: Record<string, PublicationMetadata> = {
-  '10-1021-acsaem-5c03545': { areas: ['RA01'], formulas: ['Li_{6}PO_{5}I'] },
+  '10-1021-acsaem-5c03545': { formulas: ['Li_{6}PO_{5}I'] },
   '10-1134-S1068337226700787': { formulas: ['LaBr_{3}'] },
   '10-1016-j-commatsci-2026-115078': { formulas: ['Sr_{3}Ti_{3}O_{6}(BO_{3})_{2}'] },
   '10-1021-acs-jpcc-5c08669': {

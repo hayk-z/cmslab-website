@@ -1,0 +1,1964 @@
+{
+  "authors": {
+    "abbasi-mahmoud": {
+      "label": "Mahmoud Abbasi",
+      "aliases": [
+        "Abbasi, M."
+      ],
+      "review": false
+    },
+    "abdrakhimova-e-k": {
+      "label": "E. K. Abdrakhimova",
+      "aliases": [
+        "Abdrakhimova, E. K."
+      ],
+      "review": true,
+      "note": "Only initials in the available record. No additional alias inferred."
+    },
+    "abdurakhimov-bekhzodjon-abdurahmonovich": {
+      "label": "Bekhzodjon Abdurahmonovich Abdurakhimov",
+      "aliases": [
+        "Abdurakhimov, B.A."
+      ],
+      "review": false,
+      "orcid": "0000-0001-6087-973X"
+    },
+    "aghamalyan-misha-a": {
+      "label": "Misha A. Aghamalyan",
+      "aliases": [
+        "Aghamalyan, M. A.",
+        "Aghamalyan, M.A.",
+        "Agamalyan, M. A."
+      ],
+      "review": false,
+      "orcid": "0000-0002-9467-3622"
+    },
+    "ahmad-sheraz": {
+      "label": "Sheraz Ahmad",
+      "aliases": [
+        "Ahmad, S.",
+        "Ahmad, Sh."
+      ],
+      "review": false,
+      "orcid": "0000-0002-1406-9637"
+    },
+    "akhmerov-ruslan": {
+      "label": "Ruslan Akhmerov",
+      "aliases": [
+        "Akhmerov, R."
+      ],
+      "review": false
+    },
+    "aleksanyan-mikayel-s": {
+      "label": "Mikayel S. Aleksanyan",
+      "aliases": [
+        "Aleksanyan, M. S."
+      ],
+      "review": false
+    },
+    "alexanyan-hovakim": {
+      "label": "Hovakim Alexanyan",
+      "aliases": [
+        "Alexanyan, H."
+      ],
+      "review": false
+    },
+    "alkhimova-larisa-e": {
+      "label": "Larisa E. Alkhimova",
+      "aliases": [
+        "Alkhimova, L. E."
+      ],
+      "review": false,
+      "orcid": "0000-0001-6571-6526"
+    },
+    "altalhi-tariq": {
+      "label": "Tariq Altalhi",
+      "aliases": [
+        "Altalhi, T."
+      ],
+      "review": false,
+      "orcid": "0000-0002-5470-8579"
+    },
+    "arakelyan-v-m": {
+      "label": "V. M. Arakelyan",
+      "aliases": [
+        "Arakelyan, V. M."
+      ],
+      "review": true,
+      "note": "Only initials in the available record. Distinct from Aroutiounian."
+    },
+    "aramyan-artur": {
+      "label": "Artur Aramyan",
+      "aliases": [
+        "Aramyan, A."
+      ],
+      "review": false
+    },
+    "aroutiounian-v-m": {
+      "label": "V. M. Aroutiounian",
+      "aliases": [
+        "Aroutiounian, V.",
+        "Aroutiounian, V. M."
+      ],
+      "review": false
+    },
+    "asatryan-arevik": {
+      "label": "Arevik Asatryan",
+      "aliases": [
+        "Asatryan, A."
+      ],
+      "review": false,
+      "orcid": "0000-0002-7684-8185"
+    },
+    "avetisyan-vahagn": {
+      "label": "Vahagn Avetisyan",
+      "aliases": [
+        "Avetisyan, V."
+      ],
+      "review": false
+    },
+    "avetisyan-varazdat": {
+      "label": "Varazdat Avetisyan",
+      "aliases": [
+        "Varazdat, A."
+      ],
+      "review": false,
+      "scoped": true
+    },
+    "beletsan-oleg-b": {
+      "label": "Oleg B. Beletsan",
+      "aliases": [
+        "Beletsan, O. B."
+      ],
+      "review": false,
+      "orcid": "0009-0001-2236-5778"
+    },
+    "bereznikova-l-a": {
+      "label": "L. A. Bereznikova",
+      "aliases": [
+        "Bereznikova, L. A."
+      ],
+      "review": true,
+      "note": "Only initials in the available record. No additional alias inferred."
+    },
+    "bespalov-alexandr-v": {
+      "label": "Alexandr V. Bespalov",
+      "aliases": [
+        "Bespalov, A. V."
+      ],
+      "review": false,
+      "orcid": "0000-0002-9829-9674"
+    },
+    "biondi-barbara": {
+      "label": "Barbara Biondi",
+      "aliases": [
+        "Biondi, B."
+      ],
+      "review": false,
+      "orcid": "0000-0003-2393-7333"
+    },
+    "bokshyts-yuliya": {
+      "label": "Yuliya Bokshyts",
+      "aliases": [
+        "Bokshyts, Y."
+      ],
+      "review": false
+    },
+    "burganova-regina-m": {
+      "label": "Regina M. Burganova",
+      "aliases": [
+        "Burganova, R.",
+        "Burganova, R.M.",
+        "Burganova"
+      ],
+      "review": false,
+      "orcid": "0000-0002-5985-265X"
+    },
+    "ceccato-marcel": {
+      "label": "Marcel Ceccato",
+      "aliases": [
+        "Ceccato, M."
+      ],
+      "review": false,
+      "orcid": "0000-0002-6653-836X"
+    },
+    "chamkin-aleksandr-a": {
+      "label": "Aleksandr A. Chamkin",
+      "aliases": [
+        "Chamkin, A. A."
+      ],
+      "review": false,
+      "orcid": "0000-0001-6060-8307"
+    },
+    "chen-peican": {
+      "label": "Peican Chen",
+      "aliases": [
+        "Chen, P."
+      ],
+      "review": false
+    },
+    "chepkasov-ilya-v": {
+      "label": "Ilya V. Chepkasov",
+      "aliases": [
+        "Chepkasov, I. V",
+        "Chepkasov, I.V."
+      ],
+      "review": false,
+      "orcid": "0000-0001-8376-2999"
+    },
+    "chobanyan-mikayel-s": {
+      "label": "Mikayel S. Chobanyan",
+      "aliases": [
+        "Chobanyan, M.",
+        "Chobanyan, M. S."
+      ],
+      "review": false
+    },
+    "daasbjerg-kim": {
+      "label": "Kim Daasbjerg",
+      "aliases": [
+        "Daasbjerg, K."
+      ],
+      "review": false,
+      "orcid": "0000-0003-0212-8190"
+    },
+    "dallakyan-olgert-l": {
+      "label": "Olgert L. Dallakyan",
+      "aliases": [
+        "Dallakyan, O.",
+        "Dallakyan, O. L."
+      ],
+      "review": false,
+      "orcid": "0000-0001-9394-3566"
+    },
+    "devi-assa-aravindh-sasikala": {
+      "label": "Assa Aravindh Sasikala Devi",
+      "aliases": [
+        "Devi, A. A. S."
+      ],
+      "review": false
+    },
+    "dong-huafeng": {
+      "label": "Huafeng Dong",
+      "aliases": [
+        "Dong, H."
+      ],
+      "review": false
+    },
+    "dotsenko-victor-v": {
+      "label": "Victor V. Dotsenko",
+      "aliases": [
+        "Dotsenko, V. V."
+      ],
+      "review": false,
+      "orcid": "0000-0001-7163-0497"
+    },
+    "duan-yifeng": {
+      "label": "Yifeng Duan",
+      "aliases": [
+        "Duan, Y."
+      ],
+      "review": false
+    },
+    "es-hagh-davatgar-mohammad": {
+      "label": "Mohammad Es’hagh-Davatgar",
+      "aliases": [
+        "Es’hagh-Davatgar, M."
+      ],
+      "review": false
+    },
+    "evseev-alexander-a": {
+      "label": "Alexander A. Evseev",
+      "aliases": [
+        "Evseev, A.",
+        "Evseev, A.A."
+      ],
+      "review": true,
+      "note": "Same Shamsieva and Nedopekin collaboration. Confirm the middle initial against an author identifier."
+    },
+    "farrokhpour-hossein": {
+      "label": "Hossein Farrokhpour",
+      "aliases": [
+        "Farrokhpour, H.",
+        "Farrokhpour, H"
+      ],
+      "review": false,
+      "orcid": "0000-0002-3925-7394"
+    },
+    "fedorov-maxim": {
+      "label": "Maxim Fedorov",
+      "aliases": [
+        "Fedorov, M."
+      ],
+      "review": false
+    },
+    "genaev-alexandr-m": {
+      "label": "Alexandr M. Genaev",
+      "aliases": [
+        "Genaev, A. M."
+      ],
+      "review": false,
+      "orcid": "0000-0002-1389-7318"
+    },
+    "ghazaryan-davit-a": {
+      "label": "Davit A. Ghazaryan",
+      "aliases": [
+        "Ghazaryan, D. A.",
+        "Ghazaryan, D.A."
+      ],
+      "review": false
+    },
+    "ghazaryan-karapet-r": {
+      "label": "Karapet R. Ghazaryan",
+      "aliases": [
+        "Ghazaryan, K.",
+        "Ghazaryan, K. R."
+      ],
+      "review": false
+    },
+    "gordiy-igor": {
+      "label": "Igor Gordiy",
+      "aliases": [
+        "Gordiy, I."
+      ],
+      "review": false
+    },
+    "grigoryan-anna": {
+      "label": "Anna Grigoryan",
+      "aliases": [
+        "Grigoryan, A."
+      ],
+      "review": false
+    },
+    "grigoryan-sona": {
+      "label": "Sona Grigoryan",
+      "aliases": [
+        "Grigoryan, S."
+      ],
+      "review": false
+    },
+    "gumarov-amir-i": {
+      "label": "Amir I. Gumarov",
+      "aliases": [
+        "Gumarov, A.I."
+      ],
+      "review": false
+    },
+    "gumarova-i-i": {
+      "label": "I. I. Gumarova",
+      "aliases": [
+        "Gumarova, I. I."
+      ],
+      "review": true,
+      "note": "Only initials in the available record. No additional alias inferred."
+    },
+    "han-zhong-kang": {
+      "label": "Zhong-Kang Han",
+      "aliases": [
+        "Han, Z."
+      ],
+      "review": false,
+      "orcid": "0000-0003-1489-6824"
+    },
+    "harutyunyan-v-m": {
+      "label": "V. M. Harutyunyan",
+      "aliases": [
+        "Harutyunyan, V. M."
+      ],
+      "review": true,
+      "note": "The DOI record lists a different author group. Keep separate from Vardan Harutyunyan."
+    },
+    "harutyunyan-vardan": {
+      "label": "Vardan Harutyunyan",
+      "aliases": [
+        "Harutyunyan, V."
+      ],
+      "review": false,
+      "orcid": "0009-0008-8285-5278"
+    },
+    "hayrapetyan-m-h": {
+      "label": "M. H. Hayrapetyan",
+      "aliases": [
+        "Hayrapetyan, M. H."
+      ],
+      "review": true,
+      "note": "Only initials in the available record. No additional alias inferred."
+    },
+    "hayriyan-liana": {
+      "label": "Liana Hayriyan",
+      "aliases": [
+        "Hayriyan, L."
+      ],
+      "review": false
+    },
+    "hong-ziyi": {
+      "label": "Ziyi Hong",
+      "aliases": [
+        "Hong, Z."
+      ],
+      "review": false
+    },
+    "hovhannisyan-anahit-m": {
+      "label": "Anahit M. Hovhannisyan",
+      "aliases": [
+        "Hovhannisyan, A. M."
+      ],
+      "review": false
+    },
+    "huang-wenjing": {
+      "label": "Wenjing Huang",
+      "aliases": [
+        "Huang, W."
+      ],
+      "review": false
+    },
+    "hunanyan-areg-a": {
+      "label": "Areg A. Hunanyan",
+      "aliases": [
+        "Hunanyan, A.",
+        "Hunanyan, A",
+        "Hunanyan, A. A."
+      ],
+      "review": false,
+      "orcid": "0000-0003-4060-3845"
+    },
+    "ilin-egor-a": {
+      "label": "Egor A. Ilin",
+      "aliases": [
+        "Ilin, E. A."
+      ],
+      "review": false
+    },
+    "ismail-suzylawati": {
+      "label": "Suzylawati Ismail",
+      "aliases": [
+        "Ismail, S."
+      ],
+      "review": false
+    },
+    "jouypazadeh-hamidreza": {
+      "label": "Hamidreza Jouypazadeh",
+      "aliases": [
+        "Jouypazadeh, H.",
+        "Jouypazadeh, H"
+      ],
+      "review": false,
+      "orcid": "0000-0001-5482-066X"
+    },
+    "kalinin-mikhail-a": {
+      "label": "Mikhail A. Kalinin",
+      "aliases": [
+        "Kalinin, M. A."
+      ],
+      "review": false,
+      "orcid": "0000-0002-0056-4813"
+    },
+    "kamashev-a-a": {
+      "label": "A. A. Kamashev",
+      "aliases": [
+        "Kamashev, A.A."
+      ],
+      "review": true,
+      "note": "Only initials in the available record. No additional alias inferred."
+    },
+    "karakhanyan-d-a": {
+      "label": "D. A. Karakhanyan",
+      "aliases": [
+        "Karakhanyan, D. A."
+      ],
+      "review": true,
+      "note": "Only initials in the available record. No additional alias inferred."
+    },
+    "kaviani-sadegh": {
+      "label": "Sadegh Kaviani",
+      "aliases": [
+        "Kaviani, S."
+      ],
+      "review": false,
+      "orcid": "0000-0002-4706-8200"
+    },
+    "khachatryan-hayk": {
+      "label": "Hayk Khachatryan",
+      "aliases": [
+        "Khachatryan, H."
+      ],
+      "review": false
+    },
+    "khachatryan-luiza-g": {
+      "label": "Luiza G. Khachatryan",
+      "aliases": [
+        "Khachatryan, L.",
+        "Khachatryan, L. G."
+      ],
+      "review": false,
+      "orcid": "0009-0000-0785-7873"
+    },
+    "khajavian-mohammad": {
+      "label": "Mohammad Khajavian",
+      "aliases": [
+        "Khajavian, M."
+      ],
+      "review": false
+    },
+    "kheirandish-zahra": {
+      "label": "Zahra Kheirandish",
+      "aliases": [
+        "Kheirandish, Z."
+      ],
+      "review": false
+    },
+    "kolotyan-gurgen": {
+      "label": "Gurgen Kolotyan",
+      "aliases": [
+        "Kolotyan, G."
+      ],
+      "review": false,
+      "orcid": "0009-0001-1241-5145"
+    },
+    "korivand-nasim": {
+      "label": "Nasim Korivand",
+      "aliases": [
+        "Korivand, N"
+      ],
+      "review": false
+    },
+    "kovaleva-diana-k": {
+      "label": "Diana K. Kovaleva",
+      "aliases": [
+        "Kovaleva, D. K."
+      ],
+      "review": false
+    },
+    "kozmanyan-arpine": {
+      "label": "Arpine Kozmanyan",
+      "aliases": [
+        "Kozmanyan, A."
+      ],
+      "review": false
+    },
+    "kvashnin-alexander-g": {
+      "label": "Alexander G. Kvashnin",
+      "aliases": [
+        "Kvashnin, A.",
+        "Kvashnin, A. G."
+      ],
+      "review": false,
+      "orcid": "0000-0002-0718-6691"
+    },
+    "kvashnin-dmitry-g": {
+      "label": "Dmitry G. Kvashnin",
+      "aliases": [
+        "Kvashnin, D. G."
+      ],
+      "review": false,
+      "orcid": "0000-0003-3320-6657"
+    },
+    "kvashnina-yulia-a": {
+      "label": "Yulia A. Kvashnina",
+      "aliases": [
+        "Kvashnina, Y.",
+        "Kvashnina, Y. A."
+      ],
+      "review": false
+    },
+    "levchenko-sergey-v": {
+      "label": "Sergey V. Levchenko",
+      "aliases": [
+        "Levchenko, S. V"
+      ],
+      "review": false,
+      "orcid": "0000-0001-5813-8473"
+    },
+    "levonyan-m-a": {
+      "label": "M. A. Levonyan",
+      "aliases": [
+        "Levonyan, M. A."
+      ],
+      "review": true,
+      "note": "Only initials in the available record. No additional alias inferred."
+    },
+    "li-chunli": {
+      "label": "Chunli Li",
+      "aliases": [
+        "Li, Ch.",
+        "Li, C."
+      ],
+      "review": false
+    },
+    "liu-ning": {
+      "label": "Ning Liu",
+      "aliases": [
+        "Liu, N."
+      ],
+      "review": false
+    },
+    "liu-wei": {
+      "label": "Wei Liu",
+      "aliases": [
+        "Liu, W."
+      ],
+      "review": false
+    },
+    "lunkov-sergey-s": {
+      "label": "Sergey S. Lunkov",
+      "aliases": [
+        "Lunkov, S. S."
+      ],
+      "review": false
+    },
+    "luo-tongxi": {
+      "label": "Tongxi Luo",
+      "aliases": [
+        "Luo, T."
+      ],
+      "review": false
+    },
+    "maltsev-alexey-p": {
+      "label": "Alexey P. Maltsev",
+      "aliases": [
+        "Maltsev, A. P."
+      ],
+      "review": false,
+      "orcid": "0000-0003-4352-7673"
+    },
+    "mamasakhlisov-yevgeni-s": {
+      "label": "Yevgeni S. Mamasakhlisov",
+      "aliases": [
+        "Mamasakhlisov, E. S.",
+        "Mamasakhlisov, Y. S.",
+        "Mamasakhlisov, E. Sh."
+      ],
+      "review": false
+    },
+    "mamin-r-f": {
+      "label": "R. F. Mamin",
+      "aliases": [
+        "Mamin, R. F."
+      ],
+      "review": true,
+      "note": "Only initials in the available record. No additional alias inferred."
+    },
+    "manakhov-anton-m": {
+      "label": "Anton M. Manakhov",
+      "aliases": [
+        "Manakhov, A. M."
+      ],
+      "review": false,
+      "orcid": "0000-0003-4517-1682"
+    },
+    "margaryan-artsruni-v": {
+      "label": "Artsruni V. Margaryan",
+      "aliases": [
+        "Margaryan, A.V."
+      ],
+      "review": false
+    },
+    "marshall-ian-p-g": {
+      "label": "Ian P. G. Marshall",
+      "aliases": [
+        "Marshall, I. P. G."
+      ],
+      "review": false,
+      "orcid": "0000-0001-9264-4687"
+    },
+    "minasyan-ela-v": {
+      "label": "Ela V. Minasyan",
+      "aliases": [
+        "Minasyan, E. V."
+      ],
+      "review": false
+    },
+    "minnegulova-zarina-i": {
+      "label": "Zarina I. Minnegulova",
+      "aliases": [
+        "Minnegulova, Z.I."
+      ],
+      "review": false
+    },
+    "mironov-vladimir-a": {
+      "label": "Vladimir A. Mironov",
+      "aliases": [
+        "Mironov, V. A."
+      ],
+      "review": false
+    },
+    "mkrtchyan-anna-f": {
+      "label": "Anna F. Mkrtchyan",
+      "aliases": [
+        "Mkrtchyan, A.",
+        "Mkrtchyan, A. F."
+      ],
+      "review": false,
+      "orcid": "0000-0003-0325-1799"
+    },
+    "mousaabadi-kimia-zarean": {
+      "label": "Kimia Zarean Mousaabadi",
+      "aliases": [
+        "Mousaabadi, K. Z."
+      ],
+      "review": false,
+      "orcid": "0000-0001-5694-0147"
+    },
+    "muradyan-armen": {
+      "label": "Armen Muradyan",
+      "aliases": [
+        "Muradyan, A."
+      ],
+      "review": false
+    },
+    "nedopekin-oleg-v": {
+      "label": "Oleg V. Nedopekin",
+      "aliases": [
+        "Nedopekin, O.",
+        "Nedopekin, O.V."
+      ],
+      "review": false
+    },
+    "nguyen-cuong-q": {
+      "label": "Cuong Q. Nguyen",
+      "aliases": [
+        "Nguyen, C.Q."
+      ],
+      "review": false,
+      "orcid": "0000-0003-0829-6099"
+    },
+    "nielsen-lars-peter": {
+      "label": "Lars Peter Nielsen",
+      "aliases": [
+        "Nielsen, L. P."
+      ],
+      "review": false,
+      "orcid": "0000-0002-7269-4860"
+    },
+    "nosach-egor-a": {
+      "label": "Egor A. Nosach",
+      "aliases": [
+        "Nosach, E. A."
+      ],
+      "review": false,
+      "orcid": "0009-0003-7360-8906"
+    },
+    "novoselov-k-s": {
+      "label": "K. S. Novoselov",
+      "aliases": [
+        "Novoselov, K. S."
+      ],
+      "review": true,
+      "note": "Only initials in the available record. No additional alias inferred."
+    },
+    "oganov-artem-r": {
+      "label": "Artem R. Oganov",
+      "aliases": [
+        "Oganov, A.",
+        "Oganov, A. R."
+      ],
+      "review": false,
+      "orcid": "0000-0001-7082-9728"
+    },
+    "oganov-ruslan-a": {
+      "label": "Ruslan A. Oganov",
+      "aliases": [
+        "Oganov, R. A."
+      ],
+      "review": false,
+      "orcid": "0009-0007-7508-9053"
+    },
+    "omidvar-akbar": {
+      "label": "Akbar Omidvar",
+      "aliases": [
+        "Omidvar, A"
+      ],
+      "review": false
+    },
+    "pan-jialiang": {
+      "label": "Jialiang Pan",
+      "aliases": [
+        "Pan, J",
+        "Pan, J."
+      ],
+      "review": false,
+      "orcid": "0000-0002-5246-6932"
+    },
+    "pershin-andrey-a": {
+      "label": "Andrey A. Pershin",
+      "aliases": [
+        "Pershin, A. A."
+      ],
+      "review": false,
+      "orcid": "0000-0002-6630-6833"
+    },
+    "petrosyan-nane-z": {
+      "label": "Nane Z. Petrosyan",
+      "aliases": [
+        "Petrosyan, N.",
+        "Petrosyan, N. Z."
+      ],
+      "review": false
+    },
+    "piyanzina-irina-i": {
+      "label": "Irina I. Piyanzina",
+      "aliases": [
+        "Piyanzina, I.",
+        "Piyanzina, I.I.",
+        "Piyanzina, I.I"
+      ],
+      "review": false,
+      "orcid": "0000-0003-4251-9196"
+    },
+    "popov-zakhar-i": {
+      "label": "Zakhar I. Popov",
+      "aliases": [
+        "Popov, Z. I."
+      ],
+      "review": false,
+      "orcid": "0000-0003-4882-401X"
+    },
+    "prolomov-ilya-v": {
+      "label": "Ilya V. Prolomov",
+      "aliases": [
+        "Prolomov, I. V."
+      ],
+      "review": false,
+      "orcid": "0009-0005-8022-3419"
+    },
+    "protsenko-bogdan-o": {
+      "label": "Bogdan O. Protsenko",
+      "aliases": [
+        "Protsenko, B. O."
+      ],
+      "review": false,
+      "orcid": "0000-0001-7227-026X"
+    },
+    "rahman-arifur": {
+      "label": "Arifur Rahman",
+      "aliases": [
+        "Rahman, A."
+      ],
+      "review": false,
+      "orcid": "0000-0002-0194-7963"
+    },
+    "ren-weitao": {
+      "label": "Weitao Ren",
+      "aliases": [
+        "Ren, W."
+      ],
+      "review": false
+    },
+    "roviello-giovanni-n": {
+      "label": "Giovanni N. Roviello",
+      "aliases": [
+        "Roviello, G. N."
+      ],
+      "review": false,
+      "orcid": "0000-0002-3124-170X"
+    },
+    "rusalev-yury-v": {
+      "label": "Yury V. Rusalev",
+      "aliases": [
+        "Rusalev, Y. V."
+      ],
+      "review": false
+    },
+    "saghyan-ashot-s": {
+      "label": "Ashot S. Saghyan",
+      "aliases": [
+        "Saghyan, A.",
+        "Saghyan, A. S."
+      ],
+      "review": false
+    },
+    "sahakyan-mikayel-t": {
+      "label": "Mikayel T. Sahakyan",
+      "aliases": [
+        "Sahakyan, M.",
+        "Sahakyan, M. T."
+      ],
+      "review": false,
+      "orcid": "0009-0003-9817-5991"
+    },
+    "saheb-nouari": {
+      "label": "Nouari Saheb",
+      "aliases": [
+        "Saheb, N."
+      ],
+      "review": false,
+      "orcid": "0000-0001-5355-2392"
+    },
+    "sargsyan-m-l": {
+      "label": "M. L. Sargsyan",
+      "aliases": [
+        "Sargsyan, M.L."
+      ],
+      "review": true,
+      "note": "Only initials in the available record. No additional alias inferred."
+    },
+    "sargsyan-norik": {
+      "label": "Norik Sargsyan",
+      "aliases": [
+        "Sargsyan, N."
+      ],
+      "review": false,
+      "orcid": "0009-0000-3627-3762"
+    },
+    "sayunts-artak-g": {
+      "label": "Artak G. Sayunts",
+      "aliases": [
+        "Sayunts, A. G."
+      ],
+      "review": false,
+      "orcid": "0000-0003-3898-9996"
+    },
+    "schoning-michael-j": {
+      "label": "Michael J. Schöning",
+      "aliases": [
+        "Schöning, M. J."
+      ],
+      "review": false
+    },
+    "shakhnazaryan-g-e": {
+      "label": "G. E. Shakhnazaryan",
+      "aliases": [
+        "Shakhnazaryan, G. E."
+      ],
+      "review": true,
+      "note": "Confirm transliteration and byline against the UV sensor papers."
+    },
+    "shamsieva-aigul-i": {
+      "label": "Aigul I. Shamsieva",
+      "aliases": [
+        "Shamsieva, A.",
+        "Shamsieva, A. I."
+      ],
+      "review": true,
+      "note": "Same Evseev and Nedopekin collaboration. Confirm the middle initial against an author identifier."
+    },
+    "sharapa-dmitry-i": {
+      "label": "Dmitry I. Sharapa",
+      "aliases": [
+        "Sharapa, D. I."
+      ],
+      "review": false,
+      "orcid": "0000-0001-9510-9081"
+    },
+    "sigov-alexander": {
+      "label": "Alexander Sigov",
+      "aliases": [
+        "Sigov, A."
+      ],
+      "review": false
+    },
+    "stolyarov-vasiliy-s": {
+      "label": "Vasiliy S. Stolyarov",
+      "aliases": [
+        "Stolyarov, V.S."
+      ],
+      "review": false
+    },
+    "sukhanova-ekaterina-v": {
+      "label": "Ekaterina V. Sukhanova",
+      "aliases": [
+        "Sukhanova, E. V"
+      ],
+      "review": false,
+      "orcid": "0000-0002-3544-2365"
+    },
+    "tantardini-christian": {
+      "label": "Christian Tantardini",
+      "aliases": [
+        "Tantardini, C."
+      ],
+      "review": false,
+      "orcid": "0000-0002-2412-9859"
+    },
+    "tayurskii-dmitrii-a": {
+      "label": "Dmitrii A. Tayurskii",
+      "aliases": [
+        "Tayurskii, D.A."
+      ],
+      "review": false
+    },
+    "tikhonov-denis-s": {
+      "label": "Denis S. Tikhonov",
+      "aliases": [
+        "Tikhonov, D. S."
+      ],
+      "review": false,
+      "orcid": "0000-0003-3167-3104"
+    },
+    "tovmasyan-anna-s": {
+      "label": "Anna S. Tovmasyan",
+      "aliases": [
+        "Tovmasyan, A.",
+        "Tovmasyan, A. S."
+      ],
+      "review": false
+    },
+    "ud-din-haleem": {
+      "label": "Haleem Ud Din",
+      "aliases": [
+        "Din, H.U.",
+        "Ud Din, H."
+      ],
+      "review": false,
+      "orcid": "0000-0002-4888-1084"
+    },
+    "ullah-shah-saleem": {
+      "label": "Shah Saleem Ullah",
+      "aliases": [
+        "Ullah, S.S."
+      ],
+      "review": false,
+      "orcid": "0000-0002-8296-5433"
+    },
+    "umar-zafari": {
+      "label": "Zafari Umar",
+      "aliases": [
+        "Umar, Z."
+      ],
+      "review": false
+    },
+    "vatanpour-vahid": {
+      "label": "Vahid Vatanpour",
+      "aliases": [
+        "Vatanpour, V."
+      ],
+      "review": false
+    },
+    "wan-hao": {
+      "label": "Hao Wan",
+      "aliases": [
+        "Wan, H."
+      ],
+      "review": false
+    },
+    "xie-congwei": {
+      "label": "Congwei Xie",
+      "aliases": [
+        "Xie, C."
+      ],
+      "review": false,
+      "orcid": "0000-0001-8083-9604"
+    },
+    "xie-wenjia": {
+      "label": "Wenjia Xie",
+      "aliases": [
+        "Xie, W."
+      ],
+      "review": false
+    },
+    "yakobson-boris-i": {
+      "label": "Boris I. Yakobson",
+      "aliases": [
+        "Yakobson, I."
+      ],
+      "review": false,
+      "scoped": true,
+      "orcid": "0000-0001-8369-3567"
+    },
+    "yanilkin-igor-v": {
+      "label": "Igor V. Yanilkin",
+      "aliases": [
+        "Yanilkin, I.V."
+      ],
+      "review": false
+    },
+    "zakaryan-hayk-a": {
+      "label": "Hayk A. Zakaryan",
+      "aliases": [
+        "Zakaryan, H.",
+        "Zakaryan, H",
+        "Zakaryan, H. A.",
+        "Zakaryan, A. A."
+      ],
+      "review": false,
+      "orcid": "0000-0002-6105-3013"
+    },
+    "zaripov-radion-a": {
+      "label": "Radion A. Zaripov",
+      "aliases": [
+        "Zaripov, R. A."
+      ],
+      "review": false
+    },
+    "zeng-linyun": {
+      "label": "Linyun Zeng",
+      "aliases": [
+        "Zeng, L."
+      ],
+      "review": false,
+      "orcid": "0009-0006-0069-1608"
+    },
+    "zhang-jiahui": {
+      "label": "Jiahui Zhang",
+      "aliases": [
+        "Zhang, J."
+      ],
+      "review": false
+    },
+    "zhang-qi": {
+      "label": "Qi Zhang",
+      "aliases": [
+        "Zhang, Q."
+      ],
+      "review": false
+    },
+    "zhang-xinguo": {
+      "label": "Xinguo Zhang",
+      "aliases": [
+        "Zhang, X."
+      ],
+      "review": false,
+      "orcid": "0000-0002-8950-0831"
+    },
+    "zhao-changming": {
+      "label": "Changming Zhao",
+      "aliases": [
+        "Zhao, C."
+      ],
+      "review": false
+    },
+    "zhou-chunyan": {
+      "label": "Chunyan Zhou",
+      "aliases": [
+        "Zhou, Ch."
+      ],
+      "review": false
+    },
+    "zhou-liya": {
+      "label": "Liya Zhou",
+      "aliases": [
+        "Zhou, L."
+      ],
+      "review": false
+    }
+  },
+  "publications": {
+    "10-1016-j-comptc-2026-116102": {
+      "doi": "10.1016/j.comptc.2026.116102",
+      "authorIds": [
+        "aghamalyan-misha-a",
+        "hunanyan-areg-a",
+        "devi-assa-aravindh-sasikala",
+        "zakaryan-hayk-a"
+      ],
+      "researchAreas": [
+        "two-dimensional-materials",
+        "catalysis-energy"
+      ],
+      "reviewAreas": false
+    },
+    "10-1134-S1068337226700787": {
+      "doi": "10.1134/S1068337226700787",
+      "authorIds": [
+        "petrosyan-nane-z"
+      ],
+      "researchAreas": [
+        "energy-storage"
+      ],
+      "reviewAreas": false
+    },
+    "10-1016-j-commatsci-2026-115078": {
+      "doi": "10.1016/j.commatsci.2026.115078",
+      "authorIds": [
+        "sahakyan-mikayel-t",
+        "hunanyan-areg-a",
+        "khachatryan-luiza-g",
+        "alexanyan-hovakim",
+        "muradyan-armen",
+        "sargsyan-norik",
+        "aramyan-artur",
+        "zakaryan-hayk-a",
+        "harutyunyan-vardan"
+      ],
+      "researchAreas": [
+        "optoelectronics-photonics"
+      ],
+      "reviewAreas": false
+    },
+    "10-1016-j-comptc-2026-115883": {
+      "doi": "10.1016/j.comptc.2026.115883",
+      "authorIds": [
+        "kheirandish-zahra",
+        "es-hagh-davatgar-mohammad",
+        "abbasi-mahmoud",
+        "zakaryan-hayk-a",
+        "jouypazadeh-hamidreza"
+      ],
+      "researchAreas": [
+        "two-dimensional-materials",
+        "catalysis-energy"
+      ],
+      "reviewAreas": false
+    },
+    "10-1016-j-mtcomm-2026-116068": {
+      "doi": "10.1016/j.mtcomm.2026.116068",
+      "authorIds": [
+        "jouypazadeh-hamidreza",
+        "petrosyan-nane-z",
+        "hunanyan-areg-a",
+        "zakaryan-hayk-a"
+      ],
+      "researchAreas": [
+        "energy-storage"
+      ],
+      "reviewAreas": false
+    },
+    "10-1021-acs-jpcc-5c08669": {
+      "doi": "10.1021/acs.jpcc.5c08669",
+      "authorIds": [
+        "jouypazadeh-hamidreza",
+        "zakaryan-hayk-a"
+      ],
+      "researchAreas": [
+        "energy-storage",
+        "two-dimensional-materials"
+      ],
+      "reviewAreas": false
+    },
+    "10-1016-j-cocom-2026-e01499": {
+      "doi": "10.1016/j.cocom.2026.e01499",
+      "authorIds": [
+        "piyanzina-irina-i",
+        "burganova-regina-m",
+        "ghazaryan-davit-a",
+        "zakaryan-hayk-a"
+      ],
+      "researchAreas": [
+        "two-dimensional-materials",
+        "optoelectronics-photonics"
+      ],
+      "reviewAreas": false
+    },
+    "10-1016-j-jmmm-2026-174679": {
+      "doi": "10.1016/j.jmmm.2026.174679",
+      "authorIds": [
+        "burganova-regina-m",
+        "piyanzina-irina-i",
+        "akhmerov-ruslan",
+        "sigov-alexander",
+        "fedorov-maxim"
+      ],
+      "researchAreas": [
+        "magnetism"
+      ],
+      "reviewAreas": false
+    },
+    "10-1007-978-981-95-9721-5-5": {
+      "doi": "10.1007/978-981-95-9721-5_5",
+      "authorIds": [
+        "kaviani-sadegh",
+        "tayurskii-dmitrii-a",
+        "piyanzina-irina-i",
+        "nedopekin-oleg-v"
+      ],
+      "researchAreas": [
+        "two-dimensional-materials"
+      ],
+      "reviewAreas": false
+    },
+    "10-1134-S1062873826701443": {
+      "doi": "10.1134/S1062873826701443",
+      "authorIds": [
+        "evseev-alexander-a",
+        "abdrakhimova-e-k",
+        "gumarova-i-i",
+        "shamsieva-aigul-i",
+        "nedopekin-oleg-v"
+      ],
+      "researchAreas": [
+        "two-dimensional-materials",
+        "magnetism"
+      ],
+      "reviewAreas": true,
+      "note": "Spin–orbit splitting in a 2D framework. Check the scope of the spin-interactions tag."
+    },
+    "10-1021-acs-inorgchem-6c03088": {
+      "doi": "10.1021/acs.inorgchem.6c03088",
+      "authorIds": [
+        "zeng-linyun",
+        "luo-tongxi",
+        "hong-ziyi",
+        "xie-wenjia",
+        "li-chunli",
+        "zhou-chunyan",
+        "avetisyan-vahagn",
+        "piyanzina-irina-i",
+        "pan-jialiang",
+        "zhang-xinguo"
+      ],
+      "researchAreas": [
+        "optoelectronics-photonics"
+      ],
+      "reviewAreas": false
+    },
+    "10-1021-acs-jpcc-5c08761": {
+      "doi": "10.1021/acs.jpcc.5c08761",
+      "authorIds": [
+        "korivand-nasim",
+        "farrokhpour-hossein",
+        "omidvar-akbar",
+        "jouypazadeh-hamidreza"
+      ],
+      "researchAreas": [
+        "two-dimensional-materials",
+        "optoelectronics-photonics"
+      ],
+      "reviewAreas": false
+    },
+    "10-1016-j-commatsci-2026-114732": {
+      "doi": "10.1016/j.commatsci.2026.114732",
+      "authorIds": [
+        "hunanyan-areg-a",
+        "zakaryan-hayk-a"
+      ],
+      "researchAreas": [
+        "energy-storage"
+      ],
+      "reviewAreas": false
+    },
+    "10-1016-j-jpowsour-2026-240277": {
+      "doi": "10.1016/j.jpowsour.2026.240277",
+      "authorIds": [
+        "ahmad-sheraz",
+        "saheb-nouari",
+        "rahman-arifur",
+        "piyanzina-irina-i"
+      ],
+      "researchAreas": [
+        "energy-storage",
+        "two-dimensional-materials"
+      ],
+      "reviewAreas": false
+    },
+    "10-1016-j-cocom-2026-e01275": {
+      "doi": "10.1016/j.cocom.2026.e01275",
+      "authorIds": [
+        "akhmerov-ruslan",
+        "nedopekin-oleg-v",
+        "piyanzina-irina-i"
+      ],
+      "researchAreas": [
+        "magnetism"
+      ],
+      "reviewAreas": false,
+      "note": "The Hubbard parameter is evaluated on magnetic transition-metal oxides, including magnetic moments."
+    },
+    "10-1038-s41598-026-42182-y": {
+      "doi": "10.1038/s41598-026-42182-y",
+      "authorIds": [
+        "margaryan-artsruni-v",
+        "sargsyan-m-l",
+        "piyanzina-irina-i",
+        "karakhanyan-d-a",
+        "hayrapetyan-m-h",
+        "levonyan-m-a",
+        "zakaryan-hayk-a",
+        "novoselov-k-s",
+        "ghazaryan-davit-a"
+      ],
+      "researchAreas": [
+        "two-dimensional-materials",
+        "optoelectronics-photonics"
+      ],
+      "reviewAreas": false
+    },
+    "10-1021-acsaem-5c03545": {
+      "doi": "10.1021/acsaem.5c03545",
+      "authorIds": [
+        "petrosyan-nane-z",
+        "hunanyan-areg-a",
+        "dallakyan-olgert-l",
+        "khachatryan-luiza-g",
+        "sahakyan-mikayel-t",
+        "chobanyan-mikayel-s",
+        "zakaryan-hayk-a"
+      ],
+      "researchAreas": [
+        "energy-storage"
+      ],
+      "reviewAreas": false
+    },
+    "10-1016-j-comptc-2025-115620": {
+      "doi": "10.1016/j.comptc.2025.115620",
+      "authorIds": [
+        "piyanzina-irina-i",
+        "minnegulova-zarina-i",
+        "burganova-regina-m",
+        "nedopekin-oleg-v",
+        "yanilkin-igor-v",
+        "stolyarov-vasiliy-s",
+        "gumarov-amir-i"
+      ],
+      "researchAreas": [
+        "magnetism"
+      ],
+      "reviewAreas": false
+    },
+    "10-1016-j-comptc-2026-115657": {
+      "doi": "10.1016/j.comptc.2026.115657",
+      "authorIds": [
+        "burganova-regina-m",
+        "umar-zafari",
+        "chepkasov-ilya-v",
+        "zakaryan-hayk-a",
+        "piyanzina-irina-i"
+      ],
+      "researchAreas": [
+        "magnetism"
+      ],
+      "reviewAreas": false,
+      "note": "The cluster study evaluates magnetic characteristics."
+    },
+    "10-1007-s13738-025-03310-z": {
+      "doi": "10.1007/s13738-025-03310-z",
+      "authorIds": [
+        "jouypazadeh-hamidreza",
+        "farrokhpour-hossein"
+      ],
+      "researchAreas": [
+        "two-dimensional-materials",
+        "optoelectronics-photonics"
+      ],
+      "reviewAreas": false
+    },
+    "10-1016-j-jechem-2025-08-047": {
+      "doi": "10.1016/j.jechem.2025.08.047",
+      "authorIds": [
+        "dallakyan-olgert-l",
+        "maltsev-alexey-p",
+        "chepkasov-ilya-v",
+        "aghamalyan-misha-a",
+        "hunanyan-areg-a",
+        "petrosyan-nane-z",
+        "chobanyan-mikayel-s",
+        "sahakyan-mikayel-t",
+        "khachatryan-luiza-g",
+        "oganov-artem-r",
+        "zakaryan-hayk-a"
+      ],
+      "researchAreas": [
+        "energy-storage"
+      ],
+      "reviewAreas": false
+    },
+    "10-1016-j-progsolidstchem-2025-100551": {
+      "doi": "10.1016/j.progsolidstchem.2025.100551",
+      "authorIds": [
+        "li-chunli",
+        "zeng-linyun",
+        "piyanzina-irina-i",
+        "hong-ziyi",
+        "xie-wenjia",
+        "chen-peican",
+        "zhou-liya",
+        "zhou-chunyan",
+        "pan-jialiang",
+        "liu-wei",
+        "ren-weitao",
+        "zhang-xinguo"
+      ],
+      "researchAreas": [
+        "optoelectronics-photonics"
+      ],
+      "reviewAreas": false
+    },
+    "10-1016-j-matdes-2025-114902": {
+      "doi": "10.1016/j.matdes.2025.114902",
+      "authorIds": [
+        "grigoryan-sona",
+        "petrosyan-nane-z",
+        "kolotyan-gurgen",
+        "kozmanyan-arpine",
+        "avetisyan-varazdat",
+        "zakaryan-hayk-a",
+        "schoning-michael-j",
+        "asatryan-arevik",
+        "khachatryan-hayk"
+      ],
+      "researchAreas": [
+        "optoelectronics-photonics"
+      ],
+      "reviewAreas": false,
+      "note": "Perovskite composition is optimized for photovoltaic band gaps."
+    },
+    "10-1016-j-electacta-2025-147484": {
+      "doi": "10.1016/j.electacta.2025.147484",
+      "authorIds": [
+        "mousaabadi-kimia-zarean",
+        "ceccato-marcel",
+        "jouypazadeh-hamidreza",
+        "nielsen-lars-peter",
+        "marshall-ian-p-g",
+        "daasbjerg-kim"
+      ],
+      "researchAreas": [
+        "catalysis-energy"
+      ],
+      "reviewAreas": false
+    },
+    "10-1021-acsomega-4c10524": {
+      "doi": "10.1021/acsomega.4c10524",
+      "authorIds": [
+        "hayriyan-liana",
+        "tovmasyan-anna-s",
+        "grigoryan-anna",
+        "ghazaryan-karapet-r",
+        "biondi-barbara",
+        "dallakyan-olgert-l",
+        "chobanyan-mikayel-s",
+        "zakaryan-hayk-a",
+        "saghyan-ashot-s",
+        "mkrtchyan-anna-f"
+      ],
+      "researchAreas": [
+        "catalysis-energy"
+      ],
+      "reviewAreas": true,
+      "note": "Review whether Glaser coupling selectivity belongs under catalytic mechanisms."
+    },
+    "10-1016-j-ceramint-2025-05-039": {
+      "doi": "10.1016/j.ceramint.2025.05.039",
+      "authorIds": [
+        "zeng-linyun",
+        "li-chunli",
+        "huang-wenjing",
+        "zhang-jiahui",
+        "umar-zafari",
+        "piyanzina-irina-i",
+        "bokshyts-yuliya",
+        "abdurakhimov-bekhzodjon-abdurahmonovich",
+        "chen-peican",
+        "zhang-xinguo"
+      ],
+      "researchAreas": [
+        "optoelectronics-photonics"
+      ],
+      "reviewAreas": false
+    },
+    "10-1016-j-inoche-2025-113971": {
+      "doi": "10.1016/j.inoche.2025.113971",
+      "authorIds": [
+        "khajavian-mohammad",
+        "piyanzina-irina-i",
+        "tayurskii-dmitrii-a",
+        "nedopekin-oleg-v",
+        "vatanpour-vahid",
+        "ismail-suzylawati"
+      ],
+      "researchAreas": [
+        "two-dimensional-materials"
+      ],
+      "reviewAreas": false,
+      "note": "Publisher retraction notice [10.1016/j.inoche.2026.117224](https://doi.org/10.1016/j.inoche.2026.117224). The tag describes the topic only."
+    },
+    "10-1039-D4RA08190K": {
+      "doi": "10.1039/D4RA08190K",
+      "authorIds": [
+        "ahmad-sheraz",
+        "ullah-shah-saleem",
+        "ud-din-haleem",
+        "piyanzina-irina-i",
+        "nguyen-cuong-q"
+      ],
+      "researchAreas": [
+        "two-dimensional-materials",
+        "optoelectronics-photonics"
+      ],
+      "reviewAreas": false
+    },
+    "10-26907-mrsej-25203": {
+      "doi": "10.26907/mrsej-25203",
+      "authorIds": [
+        "piyanzina-irina-i",
+        "burganova-regina-m",
+        "kamashev-a-a",
+        "mamin-r-f"
+      ],
+      "researchAreas": [
+        "magnetism"
+      ],
+      "reviewAreas": false
+    },
+    "10-1016-j-comptc-2025-115415": {
+      "doi": "10.1016/j.comptc.2025.115415",
+      "authorIds": [
+        "ahmad-sheraz",
+        "piyanzina-irina-i",
+        "ud-din-haleem"
+      ],
+      "researchAreas": [
+        "two-dimensional-materials",
+        "optoelectronics-photonics",
+        "catalysis-energy"
+      ],
+      "reviewAreas": false
+    },
+    "10-1039-D5SE00333D": {
+      "doi": "10.1039/D5SE00333D",
+      "authorIds": [
+        "piyanzina-irina-i",
+        "burganova-regina-m",
+        "nedopekin-oleg-v",
+        "kaviani-sadegh",
+        "zakaryan-hayk-a"
+      ],
+      "researchAreas": [
+        "energy-storage"
+      ],
+      "reviewAreas": false,
+      "note": "[Crossref](https://api.crossref.org/works/10.1039/D5SE00333D) lists Kaviani before Nedopekin. The source order is retained."
+    },
+    "10-1016-j-comptc-2025-115445": {
+      "doi": "10.1016/j.comptc.2025.115445",
+      "authorIds": [
+        "shamsieva-aigul-i",
+        "evseev-alexander-a",
+        "kaviani-sadegh",
+        "nedopekin-oleg-v",
+        "zakaryan-hayk-a",
+        "piyanzina-irina-i"
+      ],
+      "researchAreas": [
+        "energy-storage",
+        "two-dimensional-materials"
+      ],
+      "reviewAreas": false,
+      "note": "The electrode is a two-dimensional porous monolayer."
+    },
+    "10-1140-epjp-s13360-025-06884-y": {
+      "doi": "10.1140/epjp/s13360-025-06884-y",
+      "authorIds": [
+        "piyanzina-irina-i",
+        "burganova-regina-m",
+        "zakaryan-hayk-a",
+        "minnegulova-zarina-i",
+        "yanilkin-igor-v",
+        "gumarov-amir-i"
+      ],
+      "researchAreas": [
+        "two-dimensional-materials",
+        "magnetism"
+      ],
+      "reviewAreas": false,
+      "note": "[Publisher](https://link.springer.com/article/10.1140/epjp/s13360-025-06884-y) reports 0.97/0.03 alloy fractions instead of 0.95/0.05. The study includes monolayers."
+    },
+    "10-1016-j-apsusc-2024-160814": {
+      "doi": "10.1016/j.apsusc.2024.160814",
+      "authorIds": [
+        "hunanyan-areg-a",
+        "petrosyan-nane-z",
+        "zakaryan-hayk-a"
+      ],
+      "researchAreas": [
+        "two-dimensional-materials"
+      ],
+      "reviewAreas": false
+    },
+    "10-1016-j-mcat-2024-114618": {
+      "doi": "10.1016/j.mcat.2024.114618",
+      "authorIds": [
+        "hovhannisyan-anahit-m",
+        "tovmasyan-anna-s",
+        "mkrtchyan-anna-f",
+        "ghazaryan-karapet-r",
+        "minasyan-ela-v",
+        "dallakyan-olgert-l",
+        "chobanyan-mikayel-s",
+        "zakaryan-hayk-a",
+        "roviello-giovanni-n",
+        "saghyan-ashot-s"
+      ],
+      "researchAreas": [
+        "catalysis-energy"
+      ],
+      "reviewAreas": false
+    },
+    "10-1016-j-jocs-2024-102402": {
+      "doi": "10.1016/j.jocs.2024.102402",
+      "authorIds": [
+        "tantardini-christian",
+        "zakaryan-hayk-a",
+        "han-zhong-kang",
+        "altalhi-tariq",
+        "levchenko-sergey-v",
+        "kvashnin-alexander-g",
+        "yakobson-boris-i"
+      ],
+      "researchAreas": [],
+      "reviewAreas": true,
+      "note": "General hardness prediction. No specific area established."
+    },
+    "10-1039-d3cp04654k": {
+      "doi": "10.1039/d3cp04654k",
+      "authorIds": [
+        "beletsan-oleg-b",
+        "gordiy-igor",
+        "lunkov-sergey-s",
+        "kalinin-mikhail-a",
+        "alkhimova-larisa-e",
+        "nosach-egor-a",
+        "ilin-egor-a",
+        "bespalov-alexandr-v",
+        "dallakyan-olgert-l",
+        "chamkin-aleksandr-a",
+        "prolomov-ilya-v",
+        "zaripov-radion-a",
+        "pershin-andrey-a",
+        "protsenko-bogdan-o",
+        "rusalev-yury-v",
+        "oganov-ruslan-a",
+        "kovaleva-diana-k",
+        "mironov-vladimir-a",
+        "dotsenko-victor-v",
+        "genaev-alexandr-m",
+        "sharapa-dmitry-i",
+        "tikhonov-denis-s"
+      ],
+      "researchAreas": [
+        "catalysis-energy"
+      ],
+      "reviewAreas": false,
+      "note": "Sulfur dioxide catalysis of isocyanate formation."
+    },
+    "10-1021-acs-jpcc-1c10252": {
+      "doi": "10.1021/acs.jpcc.1c10252",
+      "authorIds": [
+        "hunanyan-areg-a",
+        "aroutiounian-v-m",
+        "zakaryan-hayk-a"
+      ],
+      "researchAreas": [
+        "two-dimensional-materials"
+      ],
+      "reviewAreas": false
+    },
+    "10-3390-nano12050774": {
+      "doi": "10.3390/nano12050774",
+      "authorIds": [
+        "chepkasov-ilya-v",
+        "sukhanova-ekaterina-v",
+        "kvashnin-alexander-g",
+        "zakaryan-hayk-a",
+        "aghamalyan-misha-a",
+        "mamasakhlisov-yevgeni-s",
+        "manakhov-anton-m",
+        "popov-zakhar-i",
+        "kvashnin-dmitry-g"
+      ],
+      "researchAreas": [
+        "two-dimensional-materials"
+      ],
+      "reviewAreas": false
+    },
+    "10-1016-j-apsusc-2022-152971": {
+      "doi": "10.1016/j.apsusc.2022.152971",
+      "authorIds": [
+        "sukhanova-ekaterina-v",
+        "kvashnin-alexander-g",
+        "bereznikova-l-a",
+        "zakaryan-hayk-a",
+        "aghamalyan-misha-a",
+        "kvashnin-dmitry-g",
+        "popov-zakhar-i"
+      ],
+      "researchAreas": [
+        "two-dimensional-materials"
+      ],
+      "reviewAreas": false
+    },
+    "10-3103-S1068337222020037": {
+      "doi": "10.3103/S1068337222020037",
+      "authorIds": [
+        "aghamalyan-misha-a",
+        "aroutiounian-v-m",
+        "mamasakhlisov-yevgeni-s",
+        "sukhanova-ekaterina-v",
+        "kvashnin-alexander-g",
+        "popov-zakhar-i",
+        "zakaryan-hayk-a"
+      ],
+      "researchAreas": [
+        "two-dimensional-materials"
+      ],
+      "reviewAreas": false
+    },
+    "10-1134-S0021364022100162": {
+      "doi": "10.1134/S0021364022100162",
+      "authorIds": [
+        "sukhanova-ekaterina-v",
+        "kvashnin-alexander-g",
+        "aghamalyan-misha-a",
+        "zakaryan-hayk-a",
+        "popov-zakhar-i"
+      ],
+      "researchAreas": [
+        "two-dimensional-materials"
+      ],
+      "reviewAreas": false,
+      "note": "[Publisher erratum](https://doi.org/10.1134/S0021364022340057) linked by Crossref."
+    },
+    "10-3103-S1068337222020025": {
+      "doi": "10.3103/S1068337222020025",
+      "authorIds": [
+        "aghamalyan-misha-a"
+      ],
+      "researchAreas": [
+        "two-dimensional-materials"
+      ],
+      "reviewAreas": false,
+      "note": "The substrate is a [two-dimensional dichalcogenide](https://arar.sci.am/publication/345207)."
+    },
+    "10-3103-S106833722103021X": {
+      "doi": "10.3103/S106833722103021X",
+      "authorIds": [
+        "hunanyan-areg-a"
+      ],
+      "researchAreas": [
+        "two-dimensional-materials"
+      ],
+      "reviewAreas": false
+    },
+    "10-1021-acs-chemmater-0c02440": {
+      "doi": "10.1021/acs.chemmater.0c02440",
+      "authorIds": [
+        "kvashnin-alexander-g",
+        "tantardini-christian",
+        "zakaryan-hayk-a",
+        "kvashnina-yulia-a",
+        "oganov-artem-r"
+      ],
+      "researchAreas": [],
+      "reviewAreas": true,
+      "note": "Bulk boride discovery. No specific area established."
+    },
+    "10-3103-S1068337220030020": {
+      "doi": "10.3103/S1068337220030020",
+      "authorIds": [
+        "aghamalyan-misha-a",
+        "hunanyan-areg-a",
+        "aroutiounian-v-m",
+        "aleksanyan-mikayel-s",
+        "sayunts-artak-g",
+        "zakaryan-hayk-a"
+      ],
+      "researchAreas": [],
+      "reviewAreas": true,
+      "note": "Adsorption on a crystal surface alone does not establish a 2D material or catalytic mechanism."
+    },
+    "10-3103-S1068337220030032": {
+      "doi": "10.3103/S1068337220030032",
+      "authorIds": [
+        "aleksanyan-mikayel-s",
+        "sayunts-artak-g",
+        "zakaryan-hayk-a",
+        "harutyunyan-v-m"
+      ],
+      "researchAreas": [
+        "optoelectronics-photonics"
+      ],
+      "reviewAreas": true,
+      "note": "The [publisher byline](https://link.springer.com/article/10.3103/S1068337220030032) lists six authors, including Aroutiounian, Arakelyan and Shahnazaryan. The four-author source instead lists Harutyunyan. Verify the byline and scope of UV-assisted sensing."
+    },
+    "10-3103-S1068337220020048": {
+      "doi": "10.3103/S1068337220020048",
+      "authorIds": [
+        "aleksanyan-mikayel-s",
+        "sayunts-artak-g",
+        "zakaryan-hayk-a",
+        "aroutiounian-v-m",
+        "arakelyan-v-m",
+        "shakhnazaryan-g-e"
+      ],
+      "researchAreas": [
+        "optoelectronics-photonics"
+      ],
+      "reviewAreas": true,
+      "note": "Review whether UV-induced changes in sensor capacitance belong under light–matter interactions."
+    },
+    "10-1063-1-5092370": {
+      "doi": "10.1063/1.5092370",
+      "authorIds": [
+        "xie-congwei",
+        "zhang-qi",
+        "zakaryan-hayk-a",
+        "wan-hao",
+        "liu-ning",
+        "kvashnin-alexander-g",
+        "oganov-artem-r"
+      ],
+      "researchAreas": [],
+      "reviewAreas": true,
+      "note": "Bulk hardness and stability."
+    },
+    "10-3103-S1068337219030083": {
+      "doi": "10.3103/S1068337219030083",
+      "authorIds": [
+        "hunanyan-areg-a",
+        "aghamalyan-misha-a",
+        "aroutiounian-v-m",
+        "zakaryan-hayk-a"
+      ],
+      "researchAreas": [],
+      "reviewAreas": true,
+      "note": "Tin dioxide defects without an identified 2D or optical focus."
+    },
+    "10-1021-acs-jpclett-8b01262": {
+      "doi": "10.1021/acs.jpclett.8b01262",
+      "authorIds": [
+        "kvashnin-alexander-g",
+        "zakaryan-hayk-a",
+        "zhao-changming",
+        "duan-yifeng",
+        "kvashnina-yulia-a",
+        "xie-congwei",
+        "dong-huafeng",
+        "oganov-artem-r"
+      ],
+      "researchAreas": [],
+      "reviewAreas": true,
+      "note": "Mechanical properties of tungsten borides."
+    },
+    "10-3103-S1068337217030070": {
+      "doi": "10.3103/S1068337217030070",
+      "authorIds": [
+        "zakaryan-hayk-a",
+        "aroutiounian-v-m"
+      ],
+      "researchAreas": [],
+      "reviewAreas": true,
+      "note": "Tin dioxide defects without an identified 2D or optical focus."
+    },
+    "10-1038-s41598-017-10331-z": {
+      "doi": "10.1038/s41598-017-10331-z",
+      "authorIds": [
+        "zakaryan-hayk-a",
+        "kvashnin-alexander-g",
+        "oganov-artem-r"
+      ],
+      "researchAreas": [
+        "energy-storage"
+      ],
+      "reviewAreas": false
+    },
+    "zakaryan-2016-sno2": {
+      "doi": null,
+      "authorIds": [
+        "zakaryan-hayk-a"
+      ],
+      "researchAreas": [],
+      "reviewAreas": true,
+      "note": "Surface adsorption without an established catalytic mechanism or 2D substrate."
+    },
+    "10-3103-s106833721503007x": {
+      "doi": "10.3103/s106833721503007x",
+      "authorIds": [
+        "zakaryan-hayk-a",
+        "aroutiounian-v-m"
+      ],
+      "researchAreas": [
+        "two-dimensional-materials"
+      ],
+      "reviewAreas": false
+    }
+  }
+}

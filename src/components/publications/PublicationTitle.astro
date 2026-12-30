@@ -1,0 +1,12 @@
+---
+import type { Publication } from '../../lib/publications';
+
+interface Props { paper: Publication }
+const { paper } = Astro.props;
+---
+{paper.titleParts.map(({ text, script }) =>
+  script === 'sub' ? <sub>{text}</sub> : script === 'sup' ? <sup>{text}</sup> : text
+)}
+<style>
+  sub, sup { line-height: 0; font-size: 0.72em; }
+</style>

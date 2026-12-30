@@ -25,7 +25,6 @@ test('each parsed citation retains its exact source, title text and source order
 
 test('lab classification, chapter venue and the pre-lab citation without a DOI', () => {
   assert.equal(lithium.category, 'cmslab');
-  assert.ok(lithium.areas.includes('RA01'));
   assert.deepEqual(lithium.titleParts.filter(t => t.script === 'sub').map(t => t.text), ['6', '5']);
   const chapter = papers.find(p => p.key === '10-1007-978-981-95-9721-5-5');
   assert.equal(chapter.type, 'incollection');

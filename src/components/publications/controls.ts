@@ -6,26 +6,49 @@ const empty = catalog.querySelector<HTMLElement>('#empty')!;
 const feedback = catalog.querySelector<HTMLElement>('#copy-status')!;
 const lists = catalog.querySelectorAll<HTMLElement>('.year-list');
 
-// Search just the displayed citation, excluding controls and raw BibTeX.
 // NFKC also lets plain digits match Unicode subscripts in the source.
 function normalize(text: string) {
   return text.normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim();
 }
 
+const nameKey = (name: string) => normalize(name).replace(/[.,\s]/g, '').replaceAll('’', "'");
+const names = new Map(Array.from(form.querySelectorAll<HTMLOptionElement>('[data-aliases]'), option => {
+  const label = option.textContent;
+  const short = label.replace(/\b[A-Z]\.\s+/g, '');
+  return [option.value, nameKey([label, short, option.dataset.aliases].join('|'))];
+}));
 const index = Array.from(catalog.querySelectorAll<HTMLElement>('.publication'), row => {
-  const authors = Array.from(row.querySelectorAll('.authors span'), el => el.textContent);
+  const authors = row.dataset.authors!.split(' ');
   const text = Array.from(row.querySelectorAll('h3, .authors, cite, .doi'), el => el.textContent).join(' ');
   return {
-    row, authors, text: normalize(text),
+    row, authors, text: normalize(text), names: authors.map(id => names.get(id)).join('|'),
     year: row.closest<HTMLElement>('[data-year]')!.dataset.year,
     areas: row.dataset.areas?.split(' '),
   };
 });
 
+const params = { query: 'q', year: 'year', author: 'author', area: 'area', sort: 'sort' };
+function syncUrl(values: FormData, changed: boolean) {
+  const url = new URL(location.href);
+  if (changed) url.hash = '';
+  url.searchParams.delete('query');
+  for (const [field, key] of Object.entries(params)) {
+    const value = String(values.get(field) || '');
+    if (!value || (field === 'sort' && value === 'newest')) url.searchParams.delete(key);
+    else url.searchParams.set(key, value);
+  }
+  if (url.href !== location.href) history.replaceState(history.state, '', url);
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('.languages a')) {
+    link.search = url.search;
+    link.hash = url.hash;
+  }
+}
+
 let previousSort = 'newest';
-function filter() {
+function filter(changed = true) {
   const values = new FormData(form);
   const query = normalize(String(values.get('query') || ''));
+  const authorQuery = nameKey(query);
   const year = String(values.get('year') || '');
   const author = String(values.get('author') || '');
   const area = String(values.get('area') || '');
@@ -36,7 +59,7 @@ function filter() {
   let earlierCount = 0;
   for (const paper of index) {
     paper.row.hidden = Boolean(
-      (query && !paper.text.includes(query)) ||
+      (query && !paper.text.includes(query) && !(authorQuery && paper.names.includes(authorQuery))) ||
       (year && year !== paper.year) ||
       (author && !paper.authors.includes(author)) ||
       (area && !paper.areas?.includes(area))
@@ -60,14 +83,26 @@ function filter() {
   matches.hidden = !filtering;
   matches.querySelector('strong')!.textContent = String(count);
   empty.hidden = count !== 0;
+  syncUrl(values, changed);
+}
+
+function restore() {
+  const search = new URLSearchParams(location.search);
+  for (const [field, key] of Object.entries(params)) {
+    const control = form.elements.namedItem(field) as HTMLInputElement | HTMLSelectElement;
+    control.value = search.get(key) ?? search.get(field) ?? '';
+    if (control instanceof HTMLSelectElement && control.selectedIndex < 0) control.selectedIndex = 0;
+  }
+  filter(false);
 }
 
 form.hidden = false;
-form.addEventListener('input', filter);
+form.addEventListener('input', () => filter());
 form.addEventListener('submit', event => event.preventDefault());
 // The reset event fires before the browser restores the default field values.
-form.addEventListener('reset', () => requestAnimationFrame(filter));
-filter();
+form.addEventListener('reset', () => requestAnimationFrame(() => filter()));
+window.addEventListener('popstate', restore);
+restore();
 
 let clearFeedback: number;
 for (const button of catalog.querySelectorAll<HTMLButtonElement>('[data-copy]')) {

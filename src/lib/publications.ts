@@ -1,7 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { initSync, parse, type Name } from '@retorquere/bibtex-parser';
 import type { PublicationMetadata } from '../data/publicationMetadata';
-import type { ResearchAreaId } from '../data/researchAreas';
 
 const wasm = import.meta.resolve('@retorquere/bibtex-parser/bibtex_parser_bg.wasm');
 initSync({ module: readFileSync(new URL(wasm)) });
@@ -19,7 +18,6 @@ export interface Publication {
   pages?: string;
   doi?: string;
   pdfUrl?: string;
-  areas: ResearchAreaId[];
   category: 'cmslab' | 'pre-lab';
   bibtex: string;
 }
@@ -92,7 +90,7 @@ export function parsePublications(source: string, metadata: Record<string, Publi
       key, type, title: fields.title, titleParts: titleParts(fields.title, extra.formulas),
       authors: fields.author.map(authorName), venue, year: Number(fields.year),
       volume: fields.volume, issue: fields.number || fields.issue, pages, doi,
-      category: categories[0], pdfUrl: extra.pdfUrl, areas: extra.areas ?? [], bibtex: input,
+      category: categories[0], pdfUrl: extra.pdfUrl, bibtex: input,
     };
   });
 

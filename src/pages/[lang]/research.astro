@@ -1,19 +1,41 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { researchAreas } from '../../data/researchAreas';
-import { languagePaths, translations } from '../../i18n/utils';
+import { papers } from '../../data/publications';
+import PublicationTitle from '../../components/publications/PublicationTitle.astro';
+import { languagePaths, pageUrl, translations } from '../../i18n/utils';
 
 export const getStaticPaths = languagePaths;
 const { lang } = Astro.params;
 const copy = translations[lang].researchAreas;
+const t = translations[lang].publications;
+const sections = researchAreas.map(area => ({
+  ...area,
+  related: papers.filter(paper => paper.areas.includes(area.slug)),
+  url: `${pageUrl(lang, 'publications')}?area=${area.slug}`,
+}));
 ---
 
 <BaseLayout lang={lang} page="research">
   <div class="research-list">
-    {researchAreas.map(({ slug, translationKey }) => (
+    {sections.map(({ slug, translationKey, related, url }) => (
       <section id={slug} aria-labelledby={`${slug}-title`} tabindex="-1">
         <h2 id={`${slug}-title`}>{copy[translationKey].title}</h2>
         <p>{copy[translationKey].description}</p>
+        {related.length > 0 && (
+          <div class="related">
+            <h3>{t.related}</h3>
+            <ul>
+              {related.slice(0, 3).map(paper => (
+                <li lang="en">
+                  <span>{paper.year}</span>
+                  <a href={`${url}#paper-${paper.key}`}><PublicationTitle {paper} /></a>
+                </li>
+              ))}
+            </ul>
+            <a href={url}>{t.all} ({related.length}) <span aria-hidden="true">→</span></a>
+          </div>
+        )}
       </section>
     ))}
   </div>
@@ -39,7 +61,7 @@ const copy = translations[lang].researchAreas;
     color: var(--color-accent);
   }
 
-  h2, p {
+  h2, p, .related, .related :lang(hy) {
     font-family: "CMSLab Inter", "CMSLab Armenian", system-ui, sans-serif;
     margin: 0;
   }
@@ -54,4 +76,10 @@ const copy = translations[lang].researchAreas;
     font-size: 1.075rem;
     color: var(--color-text-secondary);
   }
+  h3 { font-size: 1rem; margin: 1.75rem 0 0.6rem; }
+  ul { padding: 0; list-style: none; margin: 0 0 1rem; }
+  li { display: flex; gap: 1rem; padding-block: 0.45rem; }
+  li span { color: var(--color-text-secondary); }
+  li a { font-weight: 500; }
+  .related > a { color: var(--color-accent); font-weight: 600; }
 </style>

@@ -76,6 +76,7 @@ export const en = {
   } satisfies ResearchCopy,
   publications: {
     latest: 'Latest Publications',
+    related: 'Related publications',
     all: 'View all publications',
     lab: 'Laboratory publications',
     earlier: 'Publications before the establishment of the laboratory',

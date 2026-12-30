@@ -1,0 +1,35 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getPublishedNews, formatNewsDate } from '../../../lib/news';
+import { locales } from '../../../i18n/locales';
+import { pageUrl, translations } from '../../../i18n/utils';
+export async function getStaticPaths() {
+  return (await Promise.all(locales.map(async lang => (await getPublishedNews(lang)).map(article => ({
+    params: { lang, slug: article.slug }, props: { lang, article },
+  }))))).flat();
+}
+const { lang, article } = Astro.props;
+const { title, summary, caption } = article.entry.data;
+const { Content } = await render(article.entry);
+const t = translations[lang].news;
+---
+<BaseLayout {lang} page="news" slug={article.slug} {title} description={summary} customHeading>
+  <article class="story">
+    <a href={pageUrl(lang,'news')}>← {t.back}</a>
+    <p class="meta"><time datetime={article.date}>{formatNewsDate(article.date,lang)}</time> · {t.categories[article.category]}</p>
+    <h1>{title}</h1><p class="lead">{summary}</p>
+    {article.cover && <figure><img src={import.meta.env.BASE_URL.replace(/\/$/,'') + article.cover} alt={caption ?? ''} />
+      {caption && <figcaption>{caption}</figcaption>}</figure>}
+    <Content />
+    {article.externalUrl && <a href={article.externalUrl} target="_blank" rel="noopener noreferrer">{t.external} ↗</a>}
+  </article>
+</BaseLayout>
+<style>
+  .story { max-width:52rem; margin:auto; }
+  .story :global(a) { color:var(--color-accent); }
+  .meta, figcaption { color:var(--color-text-secondary); }
+  .lead { font-size:1.15rem; }
+  figure { margin:1.5rem 0; }
+  .story :global(img) { max-width:100%; height:auto; border-radius:10px; }
+</style>

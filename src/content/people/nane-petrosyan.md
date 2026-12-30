@@ -2,7 +2,7 @@
 slug: nane-petrosyan
 authorId: petrosyan-nane-z
 group: phd
-order: 1
+order: 7
 active: true
 showInPublicationFilter: true
 name:

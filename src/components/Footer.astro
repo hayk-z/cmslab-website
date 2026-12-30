@@ -1,16 +1,30 @@
 ---
-import type { Locale } from '../i18n/locales';
-import { translations } from '../i18n/utils';
-
-interface Props {
-  lang: Locale;
-}
-const { lang } = Astro.props;
+import Logo from './Logo.astro';
+import { translations, pageUrl, type LocalizedPage } from '../i18n/utils';
+import { getLabContact } from '../data/contact';
+type Props = LocalizedPage;
+const { lang, page } = Astro.props;
+const t = translations[lang];
+const { mailto, email } = await getLabContact();
+const links = ['research','people','publications','news','joinUs','contact'] as const;
 ---
-
 <footer>
   <div class="container footer-inner">
-    <span>CMSLab</span>
-    <a href="#top">{translations[lang].backToTop} <span aria-hidden="true">↑</span></a>
+    <div class="identity"><Logo {lang} {page} sizes="7rem" /><div><strong>{t.labName}</strong><br/>{t.hero.university}</div></div>
+    <div class="links"><nav aria-label={t.contactInfo.footerNav}>{links.map(key => <a href={pageUrl(lang,key)}>{t.navigation[key]}</a>)}</nav>
+      <a href={mailto}>{email}</a>
+    </div>
+    <div class="bottom"><span>© {new Date().getFullYear()} CMSLab</span><a href="#top">{t.backToTop} ↑</a></div>
   </div>
 </footer>
+<style>
+  .footer-inner { display:grid; grid-template-columns:1fr 1fr; gap:1rem 2rem; }
+  .identity { display:flex; align-items:center; gap:1rem; font-weight:400; }
+  .identity :global(.logo) { flex:0 0 7rem; }
+  nav,.bottom { display:flex; flex-wrap:wrap; gap:.4rem 1rem; }
+  .links { justify-self:end; }
+  .links > a { display:inline-block; margin-top:.35rem; }
+  .bottom { grid-column:1/-1; justify-content:space-between; border-top:var(--border); padding-top:.75rem; font-weight:400; }
+  @media(max-width:48rem) { .footer-inner { grid-template-columns:1fr; } .links { justify-self:start; } }
+  @media(max-width:32rem) { .identity { align-items:flex-start; flex-direction:column; } .identity :global(.logo) { flex:auto; width:7rem; } }
+</style>

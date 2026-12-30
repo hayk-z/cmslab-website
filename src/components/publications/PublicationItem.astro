@@ -1,5 +1,6 @@
 ---
 import type { IndexedPublication } from '../../lib/publicationIndex';
+import RetractionNotice from './RetractionNotice.astro';
 import PublicationTitle from './PublicationTitle.astro';
 import { researchAreas } from '../../data/researchAreas';
 import { bibDirectory } from '../../data/publications';
@@ -24,6 +25,7 @@ const location = [volume, issue && `(${issue})`].filter(Boolean).join('');
   data-areas={compact ? undefined : paper.areas.join(' ')}>
   <div lang="en">
     <h3 id={`title-${key}`}><PublicationTitle {paper} /></h3>
+    {paper.retraction && <RetractionNotice {lang} noticeDoi={paper.retraction.noticeDoi} />}
     <p class="authors">{paper.authors.map((author, i) => <>{i > 0 && '; '}{paper.authorIds[i] === Astro.props.highlightAuthorId ? <strong>{author}</strong> : <span>{author}</span>}</>)}</p>
     {areas.length > 0 && (
       <div class="tags" lang={lang}>

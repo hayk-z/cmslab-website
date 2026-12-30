@@ -1,9 +1,39 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { languagePaths } from '../../i18n/utils';
-
+import NewsGrid from '../../components/news/NewsGrid.astro';
+import { languagePaths, translations } from '../../i18n/utils';
+import { getPublishedNews } from '../../lib/news';
 export const getStaticPaths = languagePaths;
 const { lang } = Astro.params;
+const articles = await getPublishedNews(lang);
+const categories = [...new Set(articles.map(article => article.category))];
+const t = translations[lang].news;
 ---
-
-<BaseLayout lang={lang} page="news" />
+<BaseLayout {lang} page="news" description={t.latest + ' — ' + translations[lang].labName}>
+  {articles.length ? <div class="directory">
+    {categories.length > 1 && <label hidden>{t.category}
+      <select id="news-category"><option value="">{t.allCategories}</option>
+        {categories.map(c => <option value={c}>{t.categories[c]}</option>)}
+      </select>
+    </label>}
+    <NewsGrid {articles} {lang} />
+  </div> : <p class="placeholder">{t.empty}</p>}
+</BaseLayout>
+<script>
+  const select = document.querySelector<HTMLSelectElement>('#news-category');
+  if (select) {
+    select.closest('label')!.hidden = false;
+    const filter = () => {
+      for (const card of document.querySelectorAll<HTMLElement>('.news-grid article')) {
+        card.hidden = !!select.value && select.value !== card.dataset.category;
+      }
+    };
+    select.addEventListener('change', filter);
+    window.addEventListener('pageshow', filter);
+  }
+</script>
+<style>
+  .directory { margin-top:2rem; }
+  label:not([hidden]) { display:flex; align-items:center; flex-wrap:wrap; gap:.75rem; margin-bottom:1rem; }
+  select { padding:.5rem .75rem; font:inherit; color:inherit; border:var(--border); border-radius:6px; background:white; }
+</style>

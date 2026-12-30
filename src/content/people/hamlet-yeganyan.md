@@ -1,20 +1,20 @@
 ---
 slug: hamlet-yeganyan
 authorId: null
-group: undergraduate
-order: 2
+group: alumni
+order: 17
 active: true
 showInPublicationFilter: false
 name:
   en: Hamlet Yeganyan
   hy: Համլետ Եգանյան
 position:
-  en: Undergraduate Student
-  hy: Բակալավրիատի ուսանող
+  en: Former Student
+  hy: Նախկին ուսանող
 photo: /images/people/hamlet-yeganyan.jpg
 biography:
-  en: Hamlet Yeganyan studies data processing in physics and artificial intelligence at Yerevan State University. He develops software in Python and works with PostgreSQL databases and application programming interfaces.
-  hy: Համլետ Եգանյանը ԵՊՀ-ում ուսումնասիրում է տվյալների մշակումը ֆիզիկայում և արհեստական բանականությունը։ Նա Python լեզվով ծրագրեր է մշակում և աշխատում է PostgreSQL տվյալների բազաների ու ծրագրային միջերեսների հետ։
+  en: Hamlet studied data processing in physics and artificial intelligence at Yerevan State University. His programming experience includes Python, PostgreSQL and API development.
+  hy: Համլետը ԵՊՀ-ում ուսումնասիրել է տվյալների մշակումը ֆիզիկայում և արհեստական բանականությունը։ Նա աշխատել է Python-ով և PostgreSQL-ով ու մշակել ծրագրային միջերեսներ։
 researchAreas: []
 education: []
 ---

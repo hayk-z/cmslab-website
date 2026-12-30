@@ -1,9 +1,87 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { languagePaths } from '../../i18n/utils';
+import { languagePaths, pageUrl, translations } from '../../i18n/utils';
+import { researchAreas } from '../../data/researchAreas';
+import { getProjects } from '../../lib/projects';
 
 export const getStaticPaths = languagePaths;
 const { lang } = Astro.params;
+const projects = await getProjects();
+const t = translations[lang].projectLabels;
+const categories = [...new Set(projects.map(project => project.kind))].sort((a, b) => t[a].localeCompare(t[b], lang));
+const statuses = ['ongoing', 'archived'] as const;
 ---
+<BaseLayout {lang} page="projects">
+  <div class="project-directory">
+    <label class="category-filter" hidden>{t.category}
+      <select id="project-category">
+        <option value="">{t.all}</option>
+        {categories.map(kind => <option value={kind}>{t[kind]}</option>)}
+      </select>
+    </label>
+    {statuses.map(status => {
+      const group = projects.filter(project => project.status === status);
+      return group.length > 0 && <section data-status={status}>
+        <h2>{t[status]}</h2>
+        <div class="project-grid">{group.map(project =>
+          <article id={project.slug} data-kind={project.kind}>
+            <header>
+              <span>{t[project.kind]}</span>
+              {project.years
+                ? <span class="period">{project.years.start}–{project.years.end} ({project.years.end - project.years.start + 1} {t.years})</span>
+                : project.period?.[lang] && <span class="period">{project.period[lang]}</span>}
+            </header>
+            <h3>{project.title[lang]}</h3>
+            <dl>
+              {project.program?.[lang] && <div><dt>{t.program}</dt><dd>{project.program[lang]}</dd></div>}
+              {project.grantId && <div><dt>{t.grant}</dt><dd>{project.grantId}</dd></div>}
+              {project.funder?.[lang] && <div><dt>{t.funder}</dt><dd>{project.funder[lang]}</dd></div>}
+              {project.researchers.map(person => <div>
+                <dt>{person.slug === project.leadId ? t.lead : t.members}</dt>
+                <dd>{person.active ? <a href={pageUrl(lang, 'people', person.slug)}>{person.name[lang]}</a> : person.name[lang]}</dd>
+              </div>)}
+              {project.researchAreas.length > 0 && <div>
+                <dt>{translations[lang].navigation.research}</dt>
+                {researchAreas.filter(area => project.researchAreas.includes(area.slug)).map(area =>
+                  <dd><a href={pageUrl(lang, 'research') + '#' + area.slug}>{translations[lang].researchAreas[area.translationKey].title}</a></dd>)}
+              </div>}
+            </dl>
+            {project.programUrl && <a href={project.programUrl}>{t.website}</a>}
+          </article>
+        )}</div>
+      </section>;
+    })}
+  </div>
+</BaseLayout>
 
-<BaseLayout lang={lang} page="projects" />
+<script>
+  const select = document.querySelector<HTMLSelectElement>('#project-category')!;
+  select.closest('label')!.hidden = false;
+  function filterProjects() {
+    for (const section of document.querySelectorAll<HTMLElement>('.project-directory [data-status]')) {
+      const cards = section.querySelectorAll<HTMLElement>('[data-kind]');
+      for (const card of cards) card.hidden = !!select.value && card.dataset.kind !== select.value;
+      section.hidden = !section.querySelector('[data-kind]:not([hidden])');
+    }
+  }
+  select.addEventListener('change', filterProjects);
+  window.addEventListener('pageshow', filterProjects);
+</script>
+
+<style>
+  .project-directory { margin-top:1.75rem; }
+  .category-filter:not([hidden]) { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem; font-weight:600; }
+  select { max-width:100%; padding:.5rem .75rem; color:inherit; background:white; font:inherit; border:var(--border); border-radius:6px; }
+  section { margin-top:2.5rem; }
+  .project-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr)); gap:1rem; }
+  article { min-width:0; padding:clamp(1rem,2vw,1.6rem); border:var(--border); border-radius:10px; background:white; scroll-margin-top:7rem; }
+  [data-status="ongoing"] article { border-top:3px solid var(--color-accent); }
+  header { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.4rem; color:var(--color-text-secondary); font-size:.9rem; }
+  [data-status="ongoing"] header { color:var(--color-accent); }
+  .period { white-space:nowrap; }
+  h3 { font-size:1.2rem; line-height:1.4; margin:.8rem 0 1rem; overflow-wrap:anywhere; }
+  dl,dd { margin:0; }
+  dl > div + div { margin-top:.6rem; }
+  dt { font-size:.85rem; color:var(--color-text-secondary); }
+  a { color:var(--color-accent); }
+</style>

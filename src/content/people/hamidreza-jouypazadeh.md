@@ -1,23 +1,24 @@
 ---
 slug: hamidreza-jouypazadeh
 authorId: jouypazadeh-hamidreza
-group: researcher
-order: 3
+group: alumni
+order: 16
 active: true
 showInPublicationFilter: true
 name:
   en: Hamidreza Jouypazadeh
   hy: Համիդռեզա Ջույփազադեհ
 position:
-  en: Postdoctoral Researcher
-  hy: Հետդոկտորական հետազոտող
+  en: Former Postdoctoral Researcher
+  hy: Նախկին հետդոկտորական հետազոտող
 photo: /images/people/hamidreza-jouypazadeh.png
 biography:
-  en: Hamidreza Jouypazadeh uses computational chemistry to study how the composition and surface structure of materials affect their performance in solar cells and photocatalysis. He has investigated how doping tantalum nitride
-    (Ta₃N₅) and tantalum oxynitride (TaON) nanosheets changes their ability to produce hydrogen under sunlight. His work also explores how dye molecules bind to semiconductor surfaces in solar cells.
-  hy: Համիդռեզա Ջույփազադեհը հաշվարկային քիմիայի մեթոդներով ուսումնասիրում է, թե ինչպես են նյութերի բաղադրությունն ու մակերևույթի կառուցվածքն ազդում արևային բջիջների և ֆոտոկատալիզի արդյունավետության վրա։ Նա ուսումնասիրել է,
-    թե ինչպես է տանտալի նիտրիդի (Ta₃N₅) և օքսինիտրիդի (TaON) նանոթերթերի լեգիրումն ազդում արևի լույսի տակ ջրածնի ստացման վրա։ Նրա հետազոտությունները վերաբերում են նաև արևային բջիջներում ներկանյութի մոլեկուլների և կիսահաղորդիչների
-    մակերևույթի փոխազդեցությանը։
+  en: Hamidreza Jouypazadeh uses computational chemistry to study how the composition and surface structure of materials affect their performance in solar cells and photocatalysis. He
+    has investigated how doping tantalum nitride (Ta₃N₅) and tantalum oxynitride (TaON) nanosheets changes their ability to produce hydrogen under sunlight. His work also explores how
+    dye molecules bind to semiconductor surfaces in solar cells.
+  hy: Համիդռեզա Ջույփազադեհը հաշվարկային քիմիայի մեթոդներով ուսումնասիրում է, թե ինչպես են նյութերի բաղադրությունն ու մակերևույթի կառուցվածքն ազդում արևային բջիջների և ֆոտոկատալիզի արդյունավետության
+    վրա։ Նա ուսումնասիրել է, թե ինչպես է տանտալի նիտրիդի (Ta₃N₅) և օքսինիտրիդի (TaON) նանոթերթերի լեգիրումն ազդում արևի լույսի տակ ջրածնի ստացման վրա։ Նրա հետազոտությունները վերաբերում
+    են նաև արևային բջիջներում ներկանյութի մոլեկուլների և կիսահաղորդիչների մակերևույթի փոխազդեցությանը։
 researchAreas:
 - catalysis-energy
 - two-dimensional-materials
@@ -46,5 +47,6 @@ methods:
   en: Density functional theory (DFT), time-dependent DFT, excited states and intermolecular interactions. Software includes Gaussian, Quantum ESPRESSO, DMol³ and CASTEP.
   hy: Խտության ֆունկցիոնալի տեսություն (DFT), ժամանակից կախված DFT, գրգռված վիճակներ և միջմոլեկուլային փոխազդեցություններ։ Կիրառվող ծրագրերից են Gaussian-ը, Quantum ESPRESSO-ն, DMol³-ը և CASTEP-ը։
 profiles:
+  Google Scholar: https://scholar.google.com/citations?user=WmHD9rkAAAAJ
   ORCID: https://orcid.org/0000-0001-5482-066X
 ---

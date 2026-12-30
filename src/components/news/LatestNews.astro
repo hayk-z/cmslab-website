@@ -1,0 +1,20 @@
+---
+import type { Locale } from '../../i18n/locales';
+import { translations, pageUrl } from '../../i18n/utils';
+import { getPublishedNews } from '../../lib/news';
+import NewsGrid from './NewsGrid.astro';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const articles = (await getPublishedNews(lang)).slice(0,3);
+const t = translations[lang].news;
+---
+{articles.length > 0 && <section id="latest-news" class="home-inner" aria-labelledby="latest-news-title">
+  <h2 id="latest-news-title">{t.latest}</h2>
+  <NewsGrid {articles} {lang}/>
+  <a href={pageUrl(lang,'news')}>{t.all} →</a>
+</section>}
+<style>
+  section { padding-block:clamp(3rem,5vw,5rem); }
+  h2 { font-size:clamp(1.6rem,3vw,2.6rem); margin:0 0 1.5rem; }
+  a { display:inline-block; margin-top:1.25rem; font-weight:600; color:var(--color-accent); }
+</style>

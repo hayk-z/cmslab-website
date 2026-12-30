@@ -2,7 +2,7 @@
 slug: irina-gumarova
 authorId: piyanzina-irina-i
 group: researcher
-order: 1
+order: 3
 active: true
 showInPublicationFilter: true
 name:
@@ -27,4 +27,6 @@ education:
   hy: 2013 · ISMANS, Լը Ման, ճարտարագիտության մագիստրոս
 - en: 2013 · Master of Physics, Kazan Federal University
   hy: 2013 · Կազանի դաշնային համալսարան, ֆիզիկայի մագիստրոս
+profiles:
+  Google Scholar: https://scholar.google.com/citations?user=lwUP3SQAAAAJ
 ---

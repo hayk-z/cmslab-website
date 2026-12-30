@@ -27,4 +27,6 @@ education:
 - en: 2017 · Bachelor’s degree, YSU
   hy: 2017 · ԵՊՀ, բակալավր
 email: areg.hunanyan@ysu.am
+profiles:
+  Google Scholar: https://scholar.google.com/citations?user=ZGMXO2YAAAAJ
 ---

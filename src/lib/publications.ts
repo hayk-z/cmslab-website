@@ -17,6 +17,7 @@ export interface Publication {
   issue?: string;
   pages?: string;
   doi?: string;
+  retraction?: { status: 'retracted'; noticeDoi: string };
   pdfUrl?: string;
   category: 'cmslab' | 'pre-lab';
   bibtex: string;
@@ -75,6 +76,13 @@ export function parsePublications(source: string, metadata: Record<string, Publi
       if (!/^10\.\d{4,9}\/\S+$/.test(doi)) warnings.push(`${key}: check DOI format`);
     } else warnings.push(`${key}: no DOI`);
 
+    let retraction: Publication['retraction'];
+    if (fields.pubstate === 'retracted' || fields.retractiondoi) {
+      if (fields.pubstate !== 'retracted' || !/^10\.\d{4,9}\/[^\s?#]+$/.test(fields.retractiondoi ?? '')) {
+        throw new Error(`${key}: a retraction requires pubstate=retracted and a notice DOI`);
+      }
+      retraction = { status: 'retracted', noticeDoi: fields.retractiondoi };
+    }
     const pages = fields.pages || fields.eid || fields.articleno;
     if (!pages) warnings.push(`${key}: no pages or article number`);
     if (type === 'article' && !fields.volume) warnings.push(`${key}: no volume`);
@@ -89,7 +97,7 @@ export function parsePublications(source: string, metadata: Record<string, Publi
     return {
       key, type, title: fields.title, titleParts: titleParts(fields.title, extra.formulas),
       authors: fields.author.map(authorName), venue, year: Number(fields.year),
-      volume: fields.volume, issue: fields.number || fields.issue, pages, doi,
+      volume: fields.volume, issue: fields.number || fields.issue, pages, doi, retraction,
       category: categories[0], pdfUrl: extra.pdfUrl, bibtex: input,
     };
   });

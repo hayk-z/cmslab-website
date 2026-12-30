@@ -1,0 +1,17 @@
+---
+import type { Locale } from '../../i18n/locales';
+import { translations } from '../../i18n/utils';
+
+interface Props { lang: Locale; noticeDoi: string }
+const { lang, noticeDoi } = Astro.props;
+const t = translations[lang].publications;
+---
+<div class="retraction" lang={lang}>
+  <strong>{t.retracted}</strong>
+  <a href={`https://doi.org/${noticeDoi}`}>{t.retractionNotice}</a>
+</div>
+<style>
+  .retraction { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem .75rem; margin-block: .5rem; font-size: .9rem; }
+  strong { background: #fae7e5; color: #812723; padding: .15rem .5rem; border-radius: .25rem; }
+  a { color: var(--color-accent); text-decoration: underline; }
+</style>

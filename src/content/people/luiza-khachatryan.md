@@ -2,7 +2,7 @@
 slug: luiza-khachatryan
 authorId: khachatryan-luiza-g
 group: phd
-order: 3
+order: 9
 active: true
 showInPublicationFilter: true
 name:

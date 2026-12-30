@@ -169,7 +169,8 @@
       "aliases": [
         "Burganova, R.",
         "Burganova, R.M.",
-        "Burganova"
+        "Burganova",
+        "Burganova, R. M."
       ],
       "review": false,
       "orcid": "0000-0002-5985-265X"
@@ -366,7 +367,7 @@
         "Harutyunyan, V. M."
       ],
       "review": true,
-      "note": "The DOI record lists a different author group. Keep separate from Vardan Harutyunyan."
+      "note": "Retained historical identity. The corrected UV sensor byline has no Harutyunyan."
     },
     "harutyunyan-vardan": {
       "label": "Vardan Harutyunyan",
@@ -1130,6 +1131,14 @@
         "Zhou, L."
       ],
       "review": false
+    },
+    "shahnazaryan-g-e": {
+      "label": "G. E. Shahnazaryan",
+      "aliases": [
+        "Shahnazaryan, G. E."
+      ],
+      "review": true,
+      "note": "Publisher spelling. Confirm identity before merging with G. E. Shakhnazaryan."
     }
   },
   "publications": {
@@ -1598,15 +1607,15 @@
       "authorIds": [
         "piyanzina-irina-i",
         "burganova-regina-m",
-        "nedopekin-oleg-v",
         "kaviani-sadegh",
+        "nedopekin-oleg-v",
         "zakaryan-hayk-a"
       ],
       "researchAreas": [
         "energy-storage"
       ],
       "reviewAreas": false,
-      "note": "[Crossref](https://api.crossref.org/works/10.1039/D5SE00333D) lists Kaviani before Nedopekin. The source order is retained."
+      "note": "Byline order and Burganova initials verified against the publisher deposit in Crossref."
     },
     "10-1016-j-comptc-2025-115445": {
       "doi": "10.1016/j.comptc.2025.115445",
@@ -1851,13 +1860,15 @@
         "aleksanyan-mikayel-s",
         "sayunts-artak-g",
         "zakaryan-hayk-a",
-        "harutyunyan-v-m"
+        "aroutiounian-v-m",
+        "arakelyan-v-m",
+        "shahnazaryan-g-e"
       ],
       "researchAreas": [
         "optoelectronics-photonics"
       ],
       "reviewAreas": true,
-      "note": "The [publisher byline](https://link.springer.com/article/10.3103/S1068337220030032) lists six authors, including Aroutiounian, Arakelyan and Shahnazaryan. The four-author source instead lists Harutyunyan. Verify the byline and scope of UV-assisted sensing."
+      "note": "Publisher byline verified. Review the scope of UV-assisted sensing."
     },
     "10-3103-S1068337220020048": {
       "doi": "10.3103/S1068337220020048",

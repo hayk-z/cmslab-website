@@ -23,7 +23,11 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 
-# Local import archives
-/people.zip
-/profiles.zip
-/photos.zip
+# Local imports, review-only portraits and editor settings
+*.zip
+/public/images/collaborators/preview/
+/public/images/news/.gitkeep
+/.vscode/
+
+# Local crystal inputs. The viewer uses the JSON exports in public/structures.
+/structures/*.cif

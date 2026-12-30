@@ -1,9 +1,49 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { languagePaths } from '../../i18n/utils';
-
+import { languagePaths, translations, pageUrl } from '../../i18n/utils';
+import { address, campusMap, getLabContact } from '../../data/contact';
 export const getStaticPaths = languagePaths;
 const { lang } = Astro.params;
+const t = translations[lang];
+const universityUrl = lang === 'en' ? 'https://www.ysu.am/en' : 'https://www.ysu.am/';
+const labels = t.contactInfo;
+const { head, email, mailto } = await getLabContact();
 ---
-
-<BaseLayout lang={lang} page="contact" />
+<BaseLayout {lang} page="contact" description={t.labName + ' — ' + address[lang].join(', ')}>
+  <div class="contact-grid">
+    <section aria-labelledby="lab-contact">
+      <h2 id="lab-contact">{t.labName}</h2>
+      <a class="university-logo" href={universityUrl}>
+        <img src={import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/logo/ysu-blue.png'}
+          width="220" height="105" alt={t.hero.university} />
+      </a>
+      <p>{labels.center}<br/>{labels.institute}<br/>{t.hero.university}</p>
+      <h3>{labels.head}</h3>
+      <a href={pageUrl(lang,'people',head.slug)}>{head.name[lang]}{lang === 'en' && ', PhD'}</a>
+      <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>{labels.street}</h3>
+      <address>{address[lang][0]}<br/>{address[lang][1]}</address>
+      <h3><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg>{labels.email}</h3>
+      <a href={mailto}>{email}</a>
+    </section>
+    <figure>
+      <iframe src={campusMap.embed} loading="lazy" title={labels.map}></iframe>
+      <figcaption><a href={campusMap.link} target="_blank" rel="noopener noreferrer">{labels.open} ↗</a>
+        <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></figcaption>
+    </figure>
+  </div>
+</BaseLayout>
+<style>
+  .contact-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:clamp(2rem,5vw,5rem); margin-top:2rem; }
+  section { align-self:start; }
+  h2 { margin:0; line-height:1.35; font-size:clamp(1.4rem,2.4vw,2rem); }
+  .university-logo { display:block; width:145px; max-width:100%; margin-top:1rem; background:var(--color-white); }
+  .university-logo img { display:block; width:100%; height:auto; }
+  p,address { font-style:normal; color:var(--color-text-secondary); }
+  h3 { display:flex; align-items:center; gap:.5rem; font-size:1rem; margin:1.3rem 0 .2rem; }
+  svg { width:20px; height:20px; stroke:var(--color-accent); stroke-width:1.7; fill:none; }
+  a { color:var(--color-accent); }
+  figure { margin:0; }
+  iframe { display:block; width:100%; height:clamp(19rem,33vw,28rem); border:var(--border); border-radius:12px; }
+  figcaption { display:flex; flex-wrap:wrap; gap:.3rem 1rem; justify-content:space-between; margin-top:.5rem; font-size:.9rem; }
+  @media(max-width:48rem) { .contact-grid { grid-template-columns:1fr; } }
+</style>

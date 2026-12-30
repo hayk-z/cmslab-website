@@ -1,9 +1,39 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { languagePaths } from '../../i18n/utils';
-
+import { languagePaths, translations } from '../../i18n/utils';
+import { getLabContact } from '../../data/contact';
 export const getStaticPaths = languagePaths;
 const { lang } = Astro.params;
+const t = translations[lang].join;
+const { mailto } = await getLabContact();
+const vacancies = await getCollection('vacancies', ({data}) => data.active);
 ---
-
-<BaseLayout lang={lang} page="joinUs" />
+<BaseLayout {lang} page="joinUs" description={t.intro}>
+  <section><h2>{t.heading}</h2><p class="intro">{t.intro}</p>
+    <div class="opportunities">{t.opportunities.map(item =>
+      <article><h3>{item.title}</h3><p>{item.text}</p></article>)}</div>
+  </section>
+  {vacancies.length > 0 && <section id="open-positions"><h2>{t.vacancies}</h2>
+    {vacancies.map(({data}) => <article><h3>{data.title[lang]}</h3><p>{data.description[lang]}</p></article>)}
+  </section>}
+  <section class="apply"><div><h2>{t.how}</h2><p>{t.instructions}</p></div>
+    <a href={mailto}>{t.contact} <span aria-hidden="true">↗</span></a>
+  </section>
+</BaseLayout>
+<style>
+  section { margin-top:clamp(2rem,4vw,3.5rem); }
+  h2,h3 { margin:0; line-height:1.35; }
+  h2 { font-size:clamp(1.45rem,2.6vw,2rem); }
+  .intro { max-width:76ch; margin:.8rem 0 1.75rem; }
+  p { color:var(--color-text-secondary); }
+  .opportunities { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.25rem; grid-auto-rows:1fr; }
+  article { border:var(--border); border-top:3px solid var(--color-accent); border-radius:10px; background:white; padding:clamp(1.25rem,2.5vw,2rem); }
+  article p,.apply p { margin:.65rem 0 0; }
+  #open-positions article { margin-top:1rem; }
+  .apply { display:flex; justify-content:space-between; align-items:center; gap:1.5rem; padding:clamp(1.25rem,3vw,2.5rem); background:var(--color-light-blue); border-radius:10px; }
+  .apply p { max-width:65ch; }
+  .apply a { display:inline-block; flex:none; background:var(--color-accent); color:white; font-weight:600; padding:.75rem 1.2rem; border-radius:6px; }
+  @media(max-width:60rem) { .opportunities { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media(max-width:40rem) { .opportunities { grid-template-columns:1fr; } .apply { flex-direction:column; align-items:flex-start; } }
+</style>

@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { researchAreas } from '../../data/researchAreas';
 import { papers } from '../../data/publications';
+import RetractionNotice from '../../components/publications/RetractionNotice.astro';
 import PublicationTitle from '../../components/publications/PublicationTitle.astro';
 import { languagePaths, pageUrl, translations } from '../../i18n/utils';
 
@@ -29,7 +30,10 @@ const sections = researchAreas.map(area => ({
               {related.slice(0, 3).map(paper => (
                 <li lang="en">
                   <span class="publication-year">{paper.year}</span>
-                  <a href={`${url}#paper-${paper.key}`}><PublicationTitle {paper} /></a>
+                  <div>
+                    <a href={`${url}#paper-${paper.key}`}><PublicationTitle {paper} /></a>
+                    {paper.retraction && <RetractionNotice {lang} noticeDoi={paper.retraction.noticeDoi} />}
+                  </div>
                 </li>
               ))}
             </ul>

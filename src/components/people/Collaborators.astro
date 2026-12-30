@@ -1,0 +1,43 @@
+---
+import AcademicLinks from './AcademicLinks.astro';
+import { existsSync } from 'node:fs';
+import { getCollection } from 'astro:content';
+import type { Locale } from '../../i18n/locales';
+import { translations } from '../../i18n/utils';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = translations[lang].people;
+const entries = (await getCollection('collaborators')).sort((a, b) =>
+  a.data.order - b.data.order || a.id.localeCompare(b.id));
+---
+{entries.length > 0 && <section class="team-group" id="collaborators">
+  <h2>{t.collaborators}</h2>
+  <div class="team-grid">{entries.map(({ data }) => {
+    const name = data.name[lang];
+    const initials = name.split(/\s+/).map(word => word[0]).join('');
+    const photo = data.photo;
+    const showPhoto = photo && (import.meta.env.DEV || !photo.includes('/preview/')) && existsSync('public' + photo);
+    return <article class="person-card card">
+      {showPhoto
+        ? <img class="portrait" src={import.meta.env.BASE_URL.replace(/\/$/, '') + photo} alt={name} width="160" height="160" loading="lazy" />
+        : <span class="portrait initials" aria-hidden="true">{initials}</span>}
+      <div class="person-info">
+        <h3>{name}</h3>
+        <p class="position">{data.role[lang]}</p>
+        <p>{data.position[lang]}<br />{data.affiliation[lang]}</p>
+        <AcademicLinks {name} {lang} profiles={{ ...data.profiles, 'Institutional profile': data.profileUrl }} />
+      </div>
+    </article>;
+  })}</div>
+</section>}
+<style>
+  .person-card .initials {
+    display:grid;
+    place-items:center;
+    color:var(--color-accent);
+    background:var(--color-light-blue);
+    font-size:2.5rem;
+    font-weight:600;
+  }
+</style>

@@ -26,7 +26,7 @@ const url = pageUrl(lang, 'people', person.slug);
     {!profile && introduction && <p>{introduction}</p>}
     {variant !== 'card' && person.email && <a href={'mailto:' + person.email}>{person.email}</a>}
     {variant === 'card' && <ResearchTags {lang} areas={person.researchAreas} />}
-    <AcademicLinks profiles={person.profiles} />
+    <AcademicLinks {lang} {name} profiles={person.profiles} />
     {!profile && <a class="profile-link" href={url} aria-label={translations[lang].people.view + ' — ' + name}>{translations[lang].people.view} <span aria-hidden="true">→</span></a>}
   </div>
 </article>

@@ -25,12 +25,13 @@ test('namesakes and publication-specific corrections stay distinct', () => {
   for (const [left, right] of [
     ['Oganov, A. R.', 'Oganov, R. A.'], ['Kvashnin, A. G.', 'Kvashnin, D. G.'],
     ['Varazdat, A.', 'Avetisyan, V.'], ['Khachatryan, L.', 'Khachatryan, H.'],
-    ['Harutyunyan, V.', 'Harutyunyan, V. M.'],
   ]) {
     const lookup = alias => indexed.find(p => p.authors.includes(alias));
     const identity = alias => lookup(alias).authorIds[lookup(alias).authors.indexOf(alias)];
     assert.notEqual(identity(left), identity(right));
   }
+  assert.ok(current.authors['harutyunyan-v-m'].aliases.includes('Harutyunyan, V. M.'));
+  assert.ok(current.authors['harutyunyan-vardan'].aliases.includes('Harutyunyan, V.'));
   assert.equal(current.publications['10-1016-j-jocs-2024-102402'].authorIds.at(-1), 'yakobson-boris-i');
 });
 
@@ -91,4 +92,14 @@ test('a roster fixture restricts filters without restricting historical counts',
   ];
   assert.deepEqual(publicationMembers(papers, fixture).map(m => [m.authorId, m.count]), [['a', 2], ['b', 1]]);
   assert.throws(() => publicationMembers(papers, [...fixture, fixture[0]]), /Duplicate/);
+});
+
+test('UV sensor citation preserves the publisher order and Hayk Zakaryan association', () => {
+  const paper = indexed.find(p => p.doi === '10.3103/S1068337220030032');
+  assert.deepEqual(paper.authors, ['Aleksanyan, M. S.', 'Sayunts, A. G.', 'Zakaryan, H. A.',
+    'Aroutiounian, V. M.', 'Arakelyan, V. M.', 'Shahnazaryan, G. E.']);
+  assert.deepEqual(paper.authorIds, ['aleksanyan-mikayel-s', 'sayunts-artak-g', 'zakaryan-hayk-a',
+    'aroutiounian-v-m', 'arakelyan-v-m', 'shahnazaryan-g-e']);
+  assert.ok(paper.bibtex.includes(paper.authors.join(' and ')));
+  assert.ok(indexed.find(p => p.doi === '10.3103/S1068337220020048').authors.includes('Zakaryan, A. A.'));
 });

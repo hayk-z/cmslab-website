@@ -13,9 +13,7 @@ export interface LabMember {
 }
 
 // Confirmed publication filter members without a People profile.
-export const labMembers: LabMember[] = [
-  { authorId: 'sahakyan-mikayel-t', nameEn: 'Mikayel Sahakyan', surname: 'Sahakyan', active: true, showInPublicationFilter: true },
-];
+export const labMembers: LabMember[] = [];
 
 export function publicationMembers(papers: IndexedPublication[], members: LabMember[]) {
   const seen = new Set<string>();

@@ -21,6 +21,73 @@ export const en = {
     joinUs: 'Join Us',
     contact: 'Contact',
   } satisfies Record<PageId, string>,
+  news: {
+    empty: "News and announcements will appear here.",
+    latest: "Latest News",
+    all: "View all news",
+    category: "Category",
+    allCategories: "All categories",
+    featured: "Featured",
+    external: "External link",
+    back: "Back to news",
+    categories: {
+      publications: "Publications",
+      conferences: "Conferences",
+      grants: "Grants",
+      awards: "Awards",
+      labLife: "Lab Life",
+      announcements: "Announcements"
+    }
+  },
+  join: {
+    heading: "Join Our Laboratory",
+    intro: "We welcome motivated students and researchers interested in computational materials science, condensed matter physics and machine learning. Our laboratory offers opportunities to participate in research projects, develop computational skills and contribute to scientific publications.",
+    how: "How to Apply",
+    instructions: "Please send your CV and a brief description of your research interests to the laboratory head.",
+    contact: "Contact Us",
+    vacancies: "Open Positions",
+    opportunities: [
+      {
+        title: "Bachelor's & Master's Students",
+        text: "Bachelor's and master's thesis projects, research internships and practical experience in computational materials science."
+      },
+      {
+        title: "PhD Students",
+        text: "Doctoral research opportunities in computational materials science, atomistic simulations and machine learning."
+      },
+      {
+        title: "Researchers & Postdocs",
+        text: "Scientific collaborations, joint research projects and potential fellowship opportunities."
+      }
+    ]
+  },
+  contactInfo: {
+    center: "Center of Materials Science and Nanotechnology",
+    institute: "Institute of Physics",
+    head: "Laboratory Head",
+    street: "Address",
+    email: "Email",
+    map: "Map of Yerevan State University",
+    open: "Open map",
+    footerNav: "Footer navigation"
+  },
+  projectLabels: {
+    ongoing: 'Current Projects',
+    archived: 'Finished Projects',
+    category: 'Project category',
+    all: 'All categories',
+    research: 'Research grants',
+    postdoc: 'Postdoctoral fellowships',
+    training: 'Training',
+    infrastructure: 'Infrastructure',
+    program: 'Grant program',
+    years: 'years',
+    website: 'Official program website',
+    grant: 'Grant ID',
+    funder: 'Funding agency',
+    lead: 'Project lead',
+    members: 'Research team',
+  },
   people: {
     title: 'Our Team',
     intro: 'Our laboratory brings together researchers and students working on computational materials science, from fundamental atomic-scale phenomena to the discovery and design of functional materials.',
@@ -29,7 +96,10 @@ export const en = {
     phd: 'PhD Students',
     masters: 'Master’s Students',
     undergraduate: 'Undergraduate Students',
-    alumni: 'Alumni',
+    collaborators: 'Collaborators',
+    personalWebsite: 'Personal website',
+    institutionalProfile: 'Institutional profile',
+    alumni: 'Former Members',
     biography: 'Biography',
     education: 'Education',
     interests: 'Research Interests',
@@ -95,6 +165,8 @@ export const en = {
     },
   } satisfies ResearchCopy,
   publications: {
+    retracted: 'Retracted',
+    retractionNotice: 'Retraction notice',
     latest: 'Latest Publications',
     related: 'Related publications',
     all: 'View all publications',
@@ -127,7 +199,7 @@ export const en = {
     research: 'Explore our work on energy storage, two-dimensional materials, optical and photovoltaic materials, catalysis, and magnetism.',
     people: 'We’re preparing profiles of our team members.',
     publications: 'Browse publications by year and author, search by title, journal or DOI, and download BibTeX citations.',
-    projects: 'We’re preparing an overview of our projects.',
+    projects: 'Browse current and finished laboratory projects by category.',
     facilities: 'Information about our facilities and resources will appear here.',
     news: 'Laboratory news and announcements will appear here.',
     joinUs: 'Information about joining the laboratory will appear here.',

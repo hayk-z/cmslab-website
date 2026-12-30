@@ -49,3 +49,12 @@ test('formatting is opt-in and cannot change the title or introduce a script URL
   assert.throws(() => parsePublications(bibtex, { [key]: { formulas: ['Li_{3}'] } }), /Unmatched formula/);
   assert.throws(() => parsePublications(bibtex, { [key]: { pdfUrl: 'javascript:void(0)' } }), /HTTPS/);
 });
+
+test('retraction preserves the original article and exports a distinct notice DOI', () => {
+  const paper = papers.find(p => p.doi === '10.1016/j.inoche.2025.113971');
+  assert.deepEqual(paper.retraction, { status: 'retracted', noticeDoi: '10.1016/j.inoche.2026.117224' });
+  assert.ok(paper.bibtex.includes('note = {Retracted.'));
+  assert.deepEqual(parsePublications(paper.bibtex).papers[0].retraction, paper.retraction);
+  assert.throws(() => parsePublications(paper.bibtex.replace(/^  retractiondoi = .*$/m, '')), /requires/);
+  assert.equal(lithium.retraction, undefined);
+});

@@ -1,14 +1,43 @@
 ---
-import type { Person } from '../../lib/people';
-interface Props { profiles: Person['profiles'] }
-const links = Object.entries(Astro.props.profiles ?? {});
+import type { Locale } from '../../i18n/locales';
+import { translations } from '../../i18n/utils';
+
+interface Props { profiles?: Record<string, string>; lang: Locale; name: string }
+const { profiles, lang, name } = Astro.props;
+const t = translations[lang].people;
+const seen = new Set<string>();
+const links = Object.entries(profiles ?? {}).filter(([, url]) => {
+  const key = new URL(url).href.replace(/\/$/, '');
+  if (seen.has(key)) return false;
+  seen.add(key);
+  return true;
+});
+const colors: Record<string, string> = {
+  'Google Scholar': '#4285f4', ORCID: '#628516', Scopus: '#c55300', ResearchGate: '#008776',
+  LinkedIn: '#0a66c2', GitHub: '#24292f',
+};
 ---
 {links.length > 0 && <ul class="academic-links">
-  {links.map(([label, url]) => <li><a href={url}>
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-      {label === 'ORCID' ? <><circle cx="12" cy="12" r="12"/><text x="4" y="16" font-size="13" fill="white" font-weight="bold">iD</text></>
-      : label === 'Google Scholar' ? <path d="M1 9 12 2l11 7-11 7L1 9Zm5 5 6 4 6-4v4c-4 4-8 4-12 0z"/>
-      : label === 'GitHub' ? <path d="M12 1a11 11 0 0 0-3.5 21.4c.5.1.7-.2.7-.5v-2c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 3 .8.1-.7.4-1.1.7-1.4-2.3-.3-4.7-1.1-4.7-5a4 4 0 0 1 1.1-2.8c-.1-.3-.5-1.3.1-2.7 0 0 .9-.3 2.9 1a10 10 0 0 1 5.3 0c2-1.3 2.9-1 2.9-1 .6 1.4.2 2.4.1 2.7a4 4 0 0 1 1.1 2.8c0 3.9-2.4 4.7-4.7 5 .4.3.7 1 .7 1.9v3c0 .3.2.6.7.5A11 11 0 0 0 12 1Z"/>
-      : <path fill="none" stroke="currentColor" stroke-width="2" d="M13 4h7v7m0-7L9 15m0-10H4v15h15v-5"/>}
-    </svg>{label}</a></li>)}
+  {links.map(([platform, url]) => {
+    const label = platform === 'Institutional profile' ? t.institutionalProfile
+      : platform === 'Personal website' ? t.personalWebsite : platform;
+    const description = label + ' — ' + name;
+    return <li><a href={url} title={description} aria-label={description} target="_blank" rel="noopener noreferrer">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" style={{ color: colors[platform] }} aria-hidden="true">
+        {platform === 'Google Scholar' ? <><path d="M0 9 12 1l12 8-12 8z"/><circle cx="12" cy="16" r="7" fill="#356ac3"/></>
+        : platform === 'ORCID' ? <><circle cx="12" cy="12" r="11"/><text x="4" y="16.6" fill="white" font-size="13" font-weight="bold">iD</text></>
+        : platform === 'Scopus' ? <text x="1" y="18" font-size="18" font-weight="bold">Sc</text>
+        : platform === 'ResearchGate' ? <><text x="2" y="20" font-family="serif" font-size="23">R</text><text x="15" y="10" font-size="10">G</text></>
+        : platform === 'LinkedIn' ? <><rect width="24" height="24" rx="3"/><text x="3" y="19" fill="white" font-size="20" font-weight="bold">in</text></>
+        : platform === 'GitHub' ? <path d="M12 1a11 11 0 0 0-3.5 21.4c.5.1.7-.2.7-.5v-2c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 3 .8.1-.7.4-1.1.7-1.4-2.3-.3-4.7-1.1-4.7-5a4 4 0 0 1 1.1-2.8c-.1-.3-.5-1.3.1-2.7 0 0 .9-.3 2.9 1a10 10 0 0 1 5.3 0c2-1.3 2.9-1 2.9-1 .6 1.4.2 2.4.1 2.7a4 4 0 0 1 1.1 2.8c0 3.9-2.4 4.7-4.7 5 .4.3.7 1 .7 1.9v3c0 .3.2.6.7.5A11 11 0 0 0 12 1Z"/>
+        : platform === 'Institutional profile' ? <path d="m1 8 11-6 11 6v2H1zm2 12h18v2H3zm2-9h3v8H5zm6 0h3v8h-3zm6 0h3v8h-3z"/>
+        : platform === 'Personal website' ? <g fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></g>
+        : <path fill="none" stroke="currentColor" stroke-width="2" d="M13 4h7v7m0-7L9 15m0-10H4v15h15v-5"/>}
+      </svg><span>{label}</span>
+    </a></li>;
+  })}
 </ul>}
+<style>
+  .academic-links svg { flex:none; }
+  .academic-links a:is(:hover,:focus-visible) { background:var(--color-light-blue); border-radius:4px; }
+</style>

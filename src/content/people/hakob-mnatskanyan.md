@@ -2,7 +2,7 @@
 slug: hakob-mnatskanyan
 authorId: null
 group: masters
-order: 1
+order: 10
 active: true
 showInPublicationFilter: false
 name:

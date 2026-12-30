@@ -10,10 +10,8 @@ interface Props {
   paper: IndexedPublication;
   lang: Locale;
   compact?: boolean;
-  showNumber?: boolean;
-  referenceNumber?: number;
 }
-const { paper, lang, compact = false, showNumber = false, referenceNumber = paper.yearNumber } = Astro.props;
+const { paper, lang, compact = false } = Astro.props;
 const t = translations[lang].publications;
 const areas = researchAreas.filter(area => paper.areas.includes(area.slug));
 const { key, venue, year, volume, issue, pages, doi, pdfUrl } = paper;
@@ -25,10 +23,7 @@ const location = [volume, issue && `(${issue})`].filter(Boolean).join('');
   data-authors={compact ? undefined : paper.authorIds.join(' ')}
   data-areas={compact ? undefined : paper.areas.join(' ')}>
   <div lang="en">
-    <div class:list={['paper-title', { numbered: showNumber }]}>
-      {showNumber && <span class="publication-number">{referenceNumber}.</span>}
-      <h3 id={`title-${key}`}><PublicationTitle {paper} /></h3>
-    </div>
+    <h3 id={`title-${key}`}><PublicationTitle {paper} /></h3>
     <p class="authors">{paper.authors.map((author, i) => <>{i > 0 && '; '}<span>{author}</span></>)}</p>
     {areas.length > 0 && (
       <div class="tags" lang={lang}>
@@ -86,16 +81,9 @@ const location = [volume, issue && `(${issue})`].filter(Boolean).join('');
     overflow-wrap: anywhere;
     scroll-margin-top: 7rem;
   }
-  .paper-title { font-size: clamp(1.1rem, 1.55vw, 1.38rem); }
-  .numbered {
-    display: grid;
-    grid-template-columns: max-content minmax(0, 1fr);
-    align-items: baseline;
-    gap: 0.55rem;
-  }
   h3 {
     margin: 0;
-    font-size: inherit;
+    font-size: clamp(1.1rem, 1.55vw, 1.38rem);
     letter-spacing: -0.022em;
     line-height: 1.38;
     font-weight: 670;

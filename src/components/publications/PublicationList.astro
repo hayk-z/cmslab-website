@@ -1,19 +1,24 @@
 ---
+import { translations } from '../../i18n/utils';
 import type { Locale } from '../../i18n/locales';
 import type { IndexedPublication } from '../../lib/publicationIndex';
 import PublicationItem from './PublicationItem.astro';
 
 interface Props { lang: Locale; papers: IndexedPublication[] }
 const { lang, papers } = Astro.props;
-const years = new Set(papers.map(p => p.year));
+const t = translations[lang].publications;
+const groups = Map.groupBy(papers, paper => paper.year);
 ---
 
-<div class="year-list">
-  {Array.from(years, year => (
+<div class="year-list" data-one={t.publicationOne} data-many={t.publicationMany}>
+  {Array.from(groups, ([year, group]) => (
     <section data-year={year}>
-      <h2 class="publication-year">{year}</h2>
+      <h2>
+        <span class="publication-year">{year}</span>
+        <span class="year-count">({group.length} {group.length === 1 ? t.publicationOne : t.publicationMany})</span>
+      </h2>
       <div>
-        {papers.filter(p => p.year === year).map(paper => <PublicationItem {paper} {lang} showNumber />)}
+        {group.map(paper => <PublicationItem {paper} {lang} />)}
       </div>
     </section>
   ))}
@@ -22,7 +27,7 @@ const years = new Set(papers.map(p => p.year));
 <style>
   section:not([hidden]) {
     display: grid;
-    grid-template-columns: clamp(6rem, 11vw, 9rem) minmax(0, 1fr);
+    grid-template-columns: 10.5rem minmax(0, 1fr);
     border-top: var(--border);
   }
   h2 {
@@ -36,10 +41,19 @@ const years = new Set(papers.map(p => p.year));
     top: 6rem;
     align-self: start;
   }
+  .year-count {
+    display: block;
+    margin-top: 0.4rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: normal;
+    color: var(--color-text-secondary);
+  }
   section :global(.publication:last-child) { border-bottom: none; }
   @media (max-width: 44rem) {
     section:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
     h2 { position: static; font-size: 1.45rem; padding-top: 1.4rem; }
+    .year-count { display: inline; margin-left: 0.35rem; }
     section :global(.publication:first-child) { padding-top: 1rem; }
   }
 </style>

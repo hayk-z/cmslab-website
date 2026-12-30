@@ -65,13 +65,16 @@ test('unexpected changes never replace a reviewed record', () => {
   assert.throws(() => updateIndex(source + lithium.bibtex.replace(lithium.key, 'extra'), current), /Duplicate DOI/);
 });
 
-test('year numbers are assigned before category and topic selections', () => {
-  for (const year of new Set(indexed.map(p => p.year))) {
-    const group = indexed.filter(p => p.year === year);
-    assert.deepEqual(group.map(p => p.yearNumber), group.map((_, i) => group.length - i));
+test('index preserves source order and year totals in both publication groups', () => {
+  for (const category of ['cmslab', 'pre-lab']) {
+    const records = indexed.filter(p => p.category === category);
+    const years = Map.groupBy(records, p => p.year);
+    assert.deepEqual([...years.keys()], [...years.keys()].sort((a, b) => b - a));
+    for (const group of years.values()) {
+      const positions = group.map(p => source.indexOf(p.bibtex));
+      assert.deepEqual(positions, [...positions].sort((a, b) => a - b));
+    }
   }
-  const year = indexed.filter(p => p.year === lithium.year);
-  assert.equal(lithium.yearNumber, year.length - year.indexOf(lithium));
 });
 
 test('a roster fixture restricts filters without restricting historical counts', async () => {

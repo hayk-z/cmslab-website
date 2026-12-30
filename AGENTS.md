@@ -48,7 +48,7 @@ guidance for future work and implement them only when requested.
 ## Scientific content and data
 
 - Display “Optical and Photovoltaic Materials” and “Օպտիկական և ֆոտովոլտային նյութեր” for the existing `optoelectronics-photonics` area. Keep its slug, URLs and index mappings stable.
-- Show descending numbers per year only on the main Publications page, including pre-lab papers. Use `paper.yearNumber` in source order and never renumber after filtering. Omit the number and its column on the homepage and Research Areas page. Profiles may pass their own `referenceNumber` with `showNumber` to PublicationItem. Keep years and numbers unbroken.
+- Publication lists must never use individual numbering or reserve space for it, including filtered and pre-lab results, homepage, research areas and future profiles. Group the bibliography by year and show localized counts of matching publications in each year heading. Keep four-digit years unbroken.
 - Only confirmed, active members in `src/data/labMembers.ts` with `showInPublicationFilter` enabled may appear in the author dropdown. Sort by surname and compute counts from all papers. Never infer membership from publication frequency. Keep all collaborators searchable by name and alias, and preserve original bylines and BibTeX exports.
 
 - Use Markdown and Astro content collections so lab members can update structured content independently of layouts. Never hardcode researchers, publications, projects or news in page templates.

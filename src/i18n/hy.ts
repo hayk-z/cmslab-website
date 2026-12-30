@@ -85,6 +85,8 @@ export const hy = {
     author: 'Հեղինակ',
     area: 'Հետազոտական ուղղություն',
     allYears: 'Բոլոր տարիները',
+    publicationOne: 'հրապարակում',
+    publicationMany: 'հրապարակում',
     allMembers: 'Լաբորատորիայի բոլոր անդամները',
     allAreas: 'Բոլոր ուղղությունները',
     sort: 'Դասավորել',

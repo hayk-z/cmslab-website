@@ -86,6 +86,8 @@ export const en = {
     author: 'Author',
     area: 'Research area',
     allYears: 'All years',
+    publicationOne: 'publication',
+    publicationMany: 'publications',
     allMembers: 'All Lab Members',
     allAreas: 'All research areas',
     sort: 'Sort by',

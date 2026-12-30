@@ -73,7 +73,12 @@ function filter(changed = true) {
 
   for (const list of lists) {
     const groups = Array.from(list.querySelectorAll<HTMLElement>('[data-year]'));
-    for (const group of groups) group.hidden = !group.querySelector('.publication:not([hidden])');
+    for (const group of groups) {
+      const size = group.querySelectorAll('.publication:not([hidden])').length;
+      group.hidden = size === 0;
+      const noun = size === 1 ? list.dataset.one : list.dataset.many;
+      group.querySelector('.year-count')!.textContent = `(${size} ${noun})`;
+    }
     if (sort !== previousSort) list.append(...groups.reverse());
   }
   previousSort = sort;

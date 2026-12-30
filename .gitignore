@@ -22,3 +22,8 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Local import archives
+/people.zip
+/profiles.zip
+/photos.zip

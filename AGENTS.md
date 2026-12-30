@@ -49,7 +49,8 @@ guidance for future work and implement them only when requested.
 
 - Display “Optical and Photovoltaic Materials” and “Օպտիկական և ֆոտովոլտային նյութեր” for the existing `optoelectronics-photonics` area. Keep its slug, URLs and index mappings stable.
 - Publication lists must never use individual numbering or reserve space for it, including filtered and pre-lab results, homepage, research areas and future profiles. Group the bibliography by year and show localized counts of matching publications in each year heading. Keep four-digit years unbroken.
-- Only confirmed, active members in `src/data/labMembers.ts` with `showInPublicationFilter` enabled may appear in the author dropdown. Sort by surname and compute counts from all papers. Never infer membership from publication frequency. Keep all collaborators searchable by name and alias, and preserve original bylines and BibTeX exports.
+- Keep exactly one editable bilingual Markdown file per profile in `src/content/people/`. Generate listings, localized profile routes and the publication roster from this collection. Respect group, order and visibility fields. Keep the editing template outside the collection and maintain the Armenian guide when its schema changes.
+- Only confirmed, active members in the People collection or the profile-less fallback registry (`src/data/labMembers.ts`) with `showInPublicationFilter` enabled may appear in the author dropdown. Sort by surname and compute counts from all papers. Never infer membership from publication frequency. Keep all collaborators searchable by name and alias, and preserve original bylines and BibTeX exports.
 
 - Use Markdown and Astro content collections so lab members can update structured content independently of layouts. Never hardcode researchers, publications, projects or news in page templates.
 - Use stable, unique identifiers to link researchers, publications, projects and research directions.

@@ -3,7 +3,6 @@ const form = catalog.querySelector<HTMLFormElement>('#publication-filters')!;
 const earlier = catalog.querySelector<HTMLDetailsElement>('#earlier')!;
 const matches = catalog.querySelector<HTMLElement>('#matches')!;
 const empty = catalog.querySelector<HTMLElement>('#empty')!;
-const feedback = catalog.querySelector<HTMLElement>('#copy-status')!;
 const lists = catalog.querySelectorAll<HTMLElement>('.year-list');
 
 // NFKC also lets plain digits match Unicode subscripts in the source.
@@ -115,24 +114,3 @@ form.addEventListener('submit', event => event.preventDefault());
 form.addEventListener('reset', () => requestAnimationFrame(() => filter()));
 window.addEventListener('popstate', restore);
 restore();
-
-let clearFeedback: number;
-for (const button of catalog.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
-  button.hidden = false;
-  button.addEventListener('click', async () => {
-    const details = button.closest('article')!.querySelector('details')!;
-    const pre = details.querySelector('pre')!;
-    window.clearTimeout(clearFeedback);
-    feedback.textContent = '';
-    try {
-      await navigator.clipboard.writeText(pre.textContent);
-      feedback.textContent = feedback.dataset.success!;
-    } catch {
-      details.open = true;
-      pre.focus();
-      window.getSelection()?.selectAllChildren(pre);
-      feedback.textContent = feedback.dataset.manual!;
-    }
-    clearFeedback = window.setTimeout(() => { feedback.textContent = ''; }, 3500);
-  });
-}

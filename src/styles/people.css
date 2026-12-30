@@ -1,0 +1,39 @@
+main:has(.people-shell) { padding-block: clamp(2.5rem,5vw,5rem); max-width: 75rem; }
+.people-shell { font-family: "CMSLab Inter","CMSLab Armenian",system-ui,sans-serif; }
+.team-intro { display:flex; align-items:center; justify-content:space-between; gap:2rem; padding:clamp(1.5rem,4vw,3.5rem); background:white; border:var(--border); border-radius:12px; }
+.team-intro p { max-width:62ch; margin:1rem 0 0; color:var(--color-text-secondary); }
+.team-intro img { width:clamp(8rem,17vw,15rem); height:auto; }
+.team-group { margin-top:clamp(2.5rem,5vw,4rem); }
+.team-group h2,.profile-section h2,.profile-count { margin:0 0 1.25rem; font-size:clamp(1.35rem,2.5vw,2rem); letter-spacing:-.025em; }
+.team-grid { display:flex; flex-wrap:wrap; justify-content:center; gap:1.5rem; }
+.person-card { background:white; border:var(--border); border-radius:12px; overflow:hidden; }
+.person-card.card { flex:0 0 calc((100% - 3rem)/3); display:flex; flex-direction:column; }
+.person-card .portrait { display:block; width:100%; height:auto; aspect-ratio:1; object-fit:cover; }
+.person-info { padding:1.35rem; min-width:0; }
+.card .person-info { display:flex; flex:1; flex-direction:column; align-items:flex-start; }
+.person-info h3 { margin:0; font-size:1.35rem; line-height:1.3; }
+.person-info p { margin:.6rem 0; }
+.person-info .position { color:var(--color-text-secondary); }
+.person-info a,.people-shell .back-link { color:var(--color-accent); }
+.people-tags,.academic-links { display:flex; flex-wrap:wrap; padding:0; gap:.4rem .65rem; list-style:none; margin:.7rem 0; }
+.people-tags a { display:inline-block; border-radius:5px; background:var(--color-light-blue); padding:.25rem .6rem; color:#214da7; font-size:.85rem; }
+.academic-links a { display:inline-flex; align-items:center; gap:.35rem; font-size:.92rem; min-height:2rem; }
+.profile-link { display:inline-block; font-weight:600; padding-top:.85rem; }
+.card .profile-link { margin-top:auto; }
+.person-card.head,.person-card.profile { width:100%; display:flex; gap:clamp(1.5rem,3vw,3rem); align-items:center; padding:clamp(1.25rem,3vw,2.5rem); }
+.person-card:is(.head,.profile) .portrait { width:min(34%,16rem); border-radius:8px; flex:none; }
+.person-card:is(.head,.profile) .person-info { padding:0; }
+.head h3 { font-size:clamp(1.5rem,3vw,2.25rem); }
+.back-link { display:inline-block; margin-bottom:1rem; }
+.profile-section { border-bottom:var(--border); padding:2rem 0; }
+.profile-section p,.profile-section li { max-width:78ch; white-space:pre-line; }
+.profile-section p { margin:0; }
+.profile-count { font-weight:650; margin:2rem 0 .5rem; }
+@media (min-width:60rem) { .card:hover { border-color:#acbed8; } }
+@media (max-width:60rem) { .person-card.card { flex-basis:calc((100% - 1.5rem)/2); } }
+@media (max-width:38rem) {
+  .person-card.card { flex-basis:100%; }
+  .team-intro,.person-card.head,.person-card.profile { flex-direction:column; align-items:flex-start; }
+  .person-card:is(.head,.profile) .portrait { width:min(100%,16rem); }
+  .team-intro img { align-self:flex-end; }
+}

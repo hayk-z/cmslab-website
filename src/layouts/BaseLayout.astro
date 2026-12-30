@@ -5,13 +5,13 @@ import { locales, type Locale } from '../i18n/locales';
 import { pageUrl, translations, type LocalizedPage } from '../i18n/utils';
 import '../styles/global.css';
 
-type Props = LocalizedPage;
-const { lang, page } = Astro.props;
+interface Props extends LocalizedPage { title?: string; description?: string; customHeading?: boolean }
+const { lang, page, slug } = Astro.props;
 const t = translations[lang];
-const title = t.navigation[page];
+const title = Astro.props.title ?? t.navigation[page];
 const home = page === 'home';
 const url = (locale: Locale) => {
-  const path = pageUrl(locale, page);
+  const path = pageUrl(locale, page, slug);
   return Astro.site ? new URL(path, Astro.site) : path;
 };
 ---
@@ -22,7 +22,7 @@ const url = (locale: Locale) => {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
     <title>{title} | {home ? t.labName : 'CMSLab'}</title>
-    <meta name="description" content={home ? t.hero.intro : `${title} — ${t.labName} | ${t.summaries[page]}`} />
+    <meta name="description" content={Astro.props.description ?? (home ? t.hero.intro : `${title} — ${t.labName} | ${t.summaries[page]}`)} />
     {Astro.site && <link rel="canonical" href={url(lang)} />}
     {locales.map((locale) => (
       <link rel="alternate" hreflang={locale} href={url(locale)} />
@@ -30,9 +30,9 @@ const url = (locale: Locale) => {
   </head>
   <body id="top">
     <a class="skip-link" href="#main">{t.skipToContent}</a>
-    <Header lang={lang} page={page} />
+    <Header {slug} lang={lang} page={page} />
     <main id="main" tabindex="-1" class={home ? 'home' : 'container'}>
-      {home ? <slot /> : (
+      {home || Astro.props.customHeading ? <slot /> : (
         <>
           <p class="eyebrow">CMSLab</p>
           <h1>{title}</h1>

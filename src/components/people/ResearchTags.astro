@@ -1,0 +1,11 @@
+---
+import type { Locale } from '../../i18n/locales';
+import { researchAreas } from '../../data/researchAreas';
+import { translations, pageUrl } from '../../i18n/utils';
+interface Props { lang: Locale; areas: string[] }
+const { lang, areas } = Astro.props;
+---
+{areas.length > 0 && <ul class="people-tags">
+  {researchAreas.filter(a => areas.includes(a.slug)).map(a =>
+    <li><a href={pageUrl(lang,'research') + '#' + a.slug}>{translations[lang].researchAreas[a.translationKey].title}</a></li>)}
+</ul>}

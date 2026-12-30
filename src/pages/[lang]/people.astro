@@ -1,9 +1,27 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { languagePaths } from '../../i18n/utils';
+import { languagePaths, translations } from '../../i18n/utils';
+import { getPeople } from '../../lib/people';
+import PersonCard from '../../components/people/PersonCard.astro';
+import '../../styles/people.css';
 
 export const getStaticPaths = languagePaths;
 const { lang } = Astro.params;
+const t = translations[lang].people;
+const people = (await getPeople()).filter(person => person.active);
+const groups = ['head','researcher','phd','masters','undergraduate','alumni'] as const;
 ---
-
-<BaseLayout lang={lang} page="people" />
+<BaseLayout {lang} page="people" title={t.title} description={t.intro} customHeading>
+  <div class="people-shell">
+    <header class="team-intro">
+      <div><h1>{t.title}</h1><p>{t.intro}</p></div>
+      <img src={import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/logo/cmslab-logo.png'} width="2048" height="768" alt="CMSLab" />
+    </header>
+    {groups.map(group => {
+      const members = people.filter(p => p.group === group);
+      return members.length > 0 && <section class="team-group"><h2>{t[group]}</h2>
+        <div class="team-grid">{members.map(person => <PersonCard {person} {lang} variant={group === 'head' ? 'head' : 'card'} />)}</div>
+      </section>;
+    })}
+  </div>
+</BaseLayout>

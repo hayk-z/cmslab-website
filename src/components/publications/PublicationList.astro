@@ -4,7 +4,7 @@ import type { Locale } from '../../i18n/locales';
 import type { IndexedPublication } from '../../lib/publicationIndex';
 import PublicationItem from './PublicationItem.astro';
 
-interface Props { lang: Locale; papers: IndexedPublication[] }
+interface Props { lang: Locale; papers: IndexedPublication[]; highlightAuthorId?: string }
 const { lang, papers } = Astro.props;
 const t = translations[lang].publications;
 const groups = Map.groupBy(papers, paper => paper.year);
@@ -18,7 +18,7 @@ const groups = Map.groupBy(papers, paper => paper.year);
         <span class="year-count">({group.length} {group.length === 1 ? t.publicationOne : t.publicationMany})</span>
       </h2>
       <div>
-        {group.map(paper => <PublicationItem {paper} {lang} />)}
+        {group.map(paper => <PublicationItem highlightAuthorId={Astro.props.highlightAuthorId} {paper} {lang} />)}
       </div>
     </section>
   ))}

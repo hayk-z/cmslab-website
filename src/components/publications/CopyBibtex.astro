@@ -1,0 +1,45 @@
+---
+import type { Locale } from '../../i18n/locales';
+import { translations } from '../../i18n/utils';
+interface Props { lang: Locale }
+const t = translations[Astro.props.lang].publications;
+---
+<div id="copy-status" role="status" data-success={t.copied} data-manual={t.manual}></div>
+<script>
+  const feedback = document.querySelector<HTMLElement>('#copy-status')!;
+  let clearFeedback: number;
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      const details = button.closest('article')!.querySelector('details')!;
+      const pre = details.querySelector('pre')!;
+      window.clearTimeout(clearFeedback);
+      feedback.textContent = '';
+      try {
+        await navigator.clipboard.writeText(pre.textContent);
+        feedback.textContent = feedback.dataset.success!;
+      } catch {
+        details.open = true;
+        pre.focus();
+        window.getSelection()?.selectAllChildren(pre);
+        feedback.textContent = feedback.dataset.manual!;
+      }
+      clearFeedback = window.setTimeout(() => { feedback.textContent = ''; }, 3500);
+    });
+  }
+</script>
+<style>
+  #copy-status:not(:empty) {
+    position: fixed;
+    z-index: 11;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 90vw;
+    color: white;
+    background: var(--color-primary);
+    border-radius: 8px;
+    padding: 0.75rem 1.25rem;
+  }
+</style>

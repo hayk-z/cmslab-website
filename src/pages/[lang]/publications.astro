@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { languagePaths, translations } from '../../i18n/utils';
 import { earlier, laboratory, bibliography, bibDirectory } from '../../data/publications';
+import CopyBibtex from '../../components/publications/CopyBibtex.astro';
 import PublicationFilters from '../../components/publications/PublicationFilters.astro';
 import PublicationList from '../../components/publications/PublicationList.astro';
 
@@ -31,7 +32,7 @@ const t = translations[lang].publications;
       <summary>{t.earlier} <strong>{earlier.length}</strong></summary>
       <PublicationList {lang} papers={earlier} />
     </details>
-    <div id="copy-status" role="status" data-success={t.copied} data-manual={t.manual}></div>
+    <CopyBibtex {lang} />
   </div>
 </BaseLayout>
 
@@ -107,17 +108,4 @@ const t = translations[lang].publications;
     scroll-margin-top: 7rem;
   }
   summary:hover { color: var(--color-accent); }
-  #copy-status:not(:empty) {
-    position: fixed;
-    z-index: 11;
-    bottom: 1.5rem;
-    left: 50%;
-    transform: translateX(-50%);
-    width: max-content;
-    max-width: 90vw;
-    color: white;
-    background: var(--color-primary);
-    border-radius: 8px;
-    padding: 0.75rem 1.25rem;
-  }
 </style>

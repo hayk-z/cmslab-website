@@ -1,0 +1,28 @@
+---
+import type { Person } from '../../lib/people';
+import type { Locale } from '../../i18n/locales';
+import { translations, pageUrl } from '../../i18n/utils';
+import AcademicLinks from './AcademicLinks.astro';
+import ResearchTags from './ResearchTags.astro';
+interface Props { person: Person; lang: Locale; variant?: 'card' | 'head' | 'profile' }
+const { person, lang, variant = 'card' } = Astro.props;
+const profile = variant === 'profile';
+const Heading = profile ? 'h1' : 'h3';
+const name = person.name[lang];
+const url = pageUrl(lang, 'people', person.slug);
+---
+<article class:list={['person-card', variant]}>
+  {person.photo && <img class="portrait" src={import.meta.env.BASE_URL.replace(/\/$/, '') + person.photo}
+    width="360" height="360" alt={name} loading={variant === 'card' ? 'lazy' : 'eager'}
+    style={{ objectPosition: person.photoPosition ?? '50% 32%' }} />}
+  <div class="person-info">
+    <Heading>{name}</Heading>
+    {person.position?.[lang] && <p class="position">{person.position[lang]}</p>}
+    {variant !== 'card' && person.degree?.[lang] && <p>{person.degree[lang]}</p>}
+    {variant === 'head' && person.biography?.[lang] && <p>{person.biography[lang]}</p>}
+    {variant !== 'card' && person.email && <a href={'mailto:' + person.email}>{person.email}</a>}
+    {variant === 'card' && <ResearchTags {lang} areas={person.researchAreas} />}
+    <AcademicLinks profiles={person.profiles} />
+    {!profile && <a class="profile-link" href={url} aria-label={translations[lang].people.view + ' — ' + name}>{translations[lang].people.view} <span aria-hidden="true">→</span></a>}
+  </div>
+</article>

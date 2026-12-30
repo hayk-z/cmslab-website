@@ -12,19 +12,12 @@ export interface LabMember {
   profileUrl?: string;
 }
 
-// Only confirmed members belong here. Leave unverified profile fields absent.
+// Confirmed publication filter members without a People profile.
 export const labMembers: LabMember[] = [
-  { authorId: 'avetisyan-vahagn', nameEn: 'Vahagn Avetisyan', surname: 'Avetisyan', active: true, showInPublicationFilter: true },
-  { authorId: 'chobanyan-mikayel-s', nameEn: 'Mikayel Chobanyan', surname: 'Chobanyan', active: true, showInPublicationFilter: true },
-  { authorId: 'hunanyan-areg-a', nameEn: 'Areg Hunanyan', surname: 'Hunanyan', active: true, showInPublicationFilter: true },
-  { authorId: 'jouypazadeh-hamidreza', nameEn: 'Hamid Jouypazadeh', surname: 'Jouypazadeh', active: true, showInPublicationFilter: true },
-  { authorId: 'khachatryan-luiza-g', nameEn: 'Luiza Khachatryan', surname: 'Khachatryan', active: true, showInPublicationFilter: true },
-  { authorId: 'piyanzina-irina-i', nameEn: 'Irina Piyanzina', surname: 'Piyanzina', active: true, showInPublicationFilter: true },
   { authorId: 'sahakyan-mikayel-t', nameEn: 'Mikayel Sahakyan', surname: 'Sahakyan', active: true, showInPublicationFilter: true },
-  { authorId: 'zakaryan-hayk-a', nameEn: 'Hayk Zakaryan', surname: 'Zakaryan', active: true, showInPublicationFilter: true },
 ];
 
-export function publicationMembers(papers: IndexedPublication[], members = labMembers) {
+export function publicationMembers(papers: IndexedPublication[], members: LabMember[]) {
   const seen = new Set<string>();
   return members.filter(member => {
     if (seen.has(member.authorId)) throw new Error(`Duplicate lab member: ${member.authorId}`);

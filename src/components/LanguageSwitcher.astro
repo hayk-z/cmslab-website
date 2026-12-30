@@ -3,13 +3,13 @@ import { locales } from '../i18n/locales';
 import { pageUrl, translations, type LocalizedPage } from '../i18n/utils';
 
 type Props = LocalizedPage;
-const { lang, page } = Astro.props;
+const { lang, page, slug } = Astro.props;
 ---
 
 <nav class="languages" aria-label={translations[lang].languageSwitcher}>
   {locales.map((locale) => (
     <a
-      href={pageUrl(locale, page)}
+      href={pageUrl(locale, page, slug)}
       lang={locale}
       hreflang={locale}
       aria-label={translations[locale].languageName}

@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CrystalViewer from '../../components/CrystalViewer.astro';
 import ResearchAreas from '../../components/ResearchAreas.astro';
+import LatestPublications from '../../components/publications/LatestPublications.astro';
 import { languagePaths, pageUrl, translations } from '../../i18n/utils';
 import '../../styles/hero.css';
 
@@ -31,4 +32,5 @@ const t = translations[lang];
     </div>
   </section>
   <ResearchAreas lang={lang} />
+  <LatestPublications lang={lang} />
 </BaseLayout>

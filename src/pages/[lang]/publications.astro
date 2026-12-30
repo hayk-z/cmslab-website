@@ -1,9 +1,120 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { languagePaths } from '../../i18n/utils';
+import { languagePaths, translations } from '../../i18n/utils';
+import { earlier, laboratory, bibliography, bibDirectory } from '../../data/publications';
+import PublicationFilters from '../../components/publications/PublicationFilters.astro';
+import PublicationList from '../../components/publications/PublicationList.astro';
 
 export const getStaticPaths = languagePaths;
 const { lang } = Astro.params;
+const t = translations[lang].publications;
 ---
 
-<BaseLayout lang={lang} page="publications" />
+<BaseLayout lang={lang} page="publications">
+  <div id="bibliography">
+    <div class="overview">
+      <p>{t.lab} <strong>{laboratory.length}</strong></p>
+      <a href={`${bibDirectory}${bibliography.key}.bib`} download>
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4" />
+        </svg>
+        {t.downloadAll}
+      </a>
+    </div>
+    <PublicationFilters {lang} />
+    <div role="status" aria-atomic="true">
+      <p id="matches" hidden>{t.results} <strong></strong></p>
+      <p id="empty" hidden>{t.empty}</p>
+    </div>
+    <PublicationList {lang} papers={laboratory} />
+    <details id="earlier">
+      <summary>{t.earlier} <strong>{earlier.length}</strong></summary>
+      <PublicationList {lang} papers={earlier} />
+    </details>
+    <div id="copy-status" role="status" data-success={t.copied} data-manual={t.manual}></div>
+  </div>
+</BaseLayout>
+
+<script>
+  import '../../components/publications/controls';
+</script>
+
+<style>
+  :global(body:has(#bibliography)) { background: white; }
+  :global(main:has(#bibliography)) {
+    max-width: 75rem;
+    padding-block: clamp(2.75rem, 5vw, 5rem);
+  }
+  :global(main:has(#bibliography)), :global(main:has(#bibliography) :lang(hy)) {
+    font-family: "CMSLab Inter", "CMSLab Armenian", system-ui, sans-serif;
+  }
+  :global(main:has(#bibliography) h1) {
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    letter-spacing: -0.035em;
+  }
+  :global(main:has(#bibliography) h1:lang(hy)) {
+    font-size: clamp(1.5rem, 3.6vw, 3rem);
+    letter-spacing: -0.02em;
+  }
+  .overview, .overview p, .overview a {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+  }
+  .overview {
+    margin-block: 1.15rem 1.8rem;
+    justify-content: space-between;
+  }
+  .overview p {
+    margin: 0;
+    flex-wrap: nowrap;
+    font-size: clamp(0.95rem, 2vw, 1.05rem);
+    color: var(--color-text-secondary);
+  }
+  strong {
+    background: var(--color-light-blue);
+    color: var(--color-accent);
+    border-radius: 6px;
+    padding: 0.15rem 0.6rem;
+    font-size: 1rem;
+    font-weight: 650;
+  }
+  .overview a {
+    color: var(--color-accent);
+    font-size: 0.94rem;
+    font-weight: 600;
+    min-height: 2.75rem;
+    flex-wrap: nowrap;
+  }
+  svg { flex: none; }
+  #matches { margin-bottom: 1.5rem; }
+  #matches strong { margin-left: 0.5rem; }
+  #empty {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--color-text-secondary);
+  }
+  #earlier { border-block: var(--border); }
+  summary {
+    cursor: pointer;
+    padding-block: 1.5rem;
+    font-weight: 650;
+    font-size: clamp(1.08rem, 2vw, 1.4rem);
+    scroll-margin-top: 7rem;
+  }
+  summary:hover { color: var(--color-accent); }
+  #copy-status:not(:empty) {
+    position: fixed;
+    z-index: 11;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 90vw;
+    color: white;
+    background: var(--color-primary);
+    border-radius: 8px;
+    padding: 0.75rem 1.25rem;
+  }
+</style>

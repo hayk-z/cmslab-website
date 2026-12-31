@@ -1,0 +1,63 @@
+---
+import { researchAreas } from '../../data/researchAreas';
+import { getPeople } from '../../lib/people';
+import type { Locale } from '../../i18n/locales';
+import { pageUrl, translations } from '../../i18n/utils';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const copy = translations[lang].about;
+const members = (await getPeople()).filter(person => person.active && person.group !== 'alumni');
+const highlights = [
+  { label: copy.established, value: 2022 },
+  { label: copy.areas, value: researchAreas.length },
+  { label: copy.members, value: members.length },
+];
+---
+
+<section id="about-cmslab" aria-labelledby="about-heading">
+  <div class="home-inner">
+    <h2 id="about-heading">{copy.heading}</h2>
+    <div class="columns">
+      <div class="introduction-text">
+        {copy.paragraphs.map(paragraph => <p>{paragraph}</p>)}
+        <div class="links">
+          <a href={pageUrl(lang, 'people')}>{copy.teamLink} <span aria-hidden="true">→</span></a>
+          <a href={pageUrl(lang, 'projects')}>{copy.projectsLink} <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <dl>
+        {highlights.map(({ label, value }) => (
+          <div class="highlight"><dt>{label}</dt><dd>{value}</dd></div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  section {
+    background: var(--color-white);
+    color: var(--color-primary);
+    padding-block: clamp(2.75rem, 5vw, 4.75rem);
+    border-bottom: var(--border);
+  }
+  h2 { margin: 0 0 1.5rem; font-size: clamp(1.9rem, 3.3vw, 2.8rem); line-height: 1.2; }
+  .columns { display: grid; grid-template-columns: minmax(0, 13fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 5rem); }
+  p { max-width: 75ch; margin: 0; color: var(--color-text-secondary); line-height: 1.7; }
+  p + p { margin-top: 1rem; }
+  .links { display: flex; flex-wrap: wrap; gap: .65rem 1.75rem; margin-top: 1.25rem; }
+  .links a { color: var(--color-accent); font-weight: 600; }
+  .links a:hover { text-decoration: underline; }
+  dl { margin: 0; align-self: start; }
+  .highlight { display: flex; flex-direction: column; padding-block: 1rem; }
+  .highlight:first-child { padding-top: 0; }
+  .highlight + .highlight { border-top: var(--border); }
+  dt { color: var(--color-text-secondary); overflow-wrap: anywhere; }
+  dd { order: -1; margin: 0 0 .25rem; font-size: clamp(2rem, 3.8vw, 3.25rem); font-weight: 650; line-height: 1.1; color: var(--color-accent); }
+  @media (max-width: 48rem) {
+    .columns { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+    .highlight { flex-direction: row; align-items: baseline; gap: 1rem; }
+    dd { min-width: 4ch; margin: 0; }
+  }
+</style>

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CrystalViewer from '../../components/CrystalViewer.astro';
+import AboutLab from '../../components/home/AboutLab.astro';
 import ResearchAreas from '../../components/ResearchAreas.astro';
 import LatestNews from '../../components/news/LatestNews.astro';
 import LatestPublications from '../../components/publications/LatestPublications.astro';
@@ -32,6 +33,7 @@ const t = translations[lang];
       <CrystalViewer lang={lang} />
     </div>
   </section>
+  <AboutLab {lang} />
   <ResearchAreas lang={lang} />
   <LatestPublications lang={lang} />
   <LatestNews {lang} />

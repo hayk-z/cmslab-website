@@ -2,6 +2,20 @@ import type { PageId } from '../navigation';
 import type { ResearchCopy } from '../data/researchAreas';
 
 export const en = {
+  about: {
+    heading: "About CMSLab",
+    paragraphs: [
+      "The Computational Materials Science Laboratory (CMSLab) was established in 2022 at Yerevan State University, building on a Starting Grant awarded in 2020. The laboratory brings together researchers working at the intersection of materials science, condensed matter physics, computational chemistry and artificial intelligence.",
+      "Our research combines first-principles calculations, crystal structure prediction, atomistic simulations and machine learning to discover new materials and understand the fundamental relationships between their structure and physical properties.",
+      "A major focus of CMSLab is the computational discovery of next-generation energy storage materials. Our achievements include the prediction and characterization of novel solid-state electrolytes for lithium- and sodium-ion batteries, including oxide argyrodites, halide-based electrolytes and amorphous ionic conductors.",
+      "Beyond energy storage, our research extends to two-dimensional materials, optical and photovoltaic materials, catalysis and magnetism.",
+    ],
+    established: "Established",
+    areas: "Research Areas",
+    members: "Team Members",
+    teamLink: "Meet our team",
+    projectsLink: "Research projects",
+  },
   labName: 'Computational Materials Science Laboratory',
   languageName: 'English',
   languageCode: 'EN',

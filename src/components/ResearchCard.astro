@@ -2,27 +2,20 @@
 import type { ResearchArea } from '../data/researchAreas';
 import type { Locale } from '../i18n/locales';
 import { pageUrl, translations } from '../i18n/utils';
-import EnergyStorage from './illustrations/EnergyStorage.astro';
-import TwoDimensional from './illustrations/TwoDimensional.astro';
-import Optoelectronics from './illustrations/Optoelectronics.astro';
-import Catalysis from './illustrations/Catalysis.astro';
-import Magnetism from './illustrations/Magnetism.astro';
+import ResearchFigure from './ResearchFigure.astro';
 
 interface Props { area: ResearchArea; lang: Locale }
 const { area, lang } = Astro.props;
 const t = translations[lang];
 const copy = t.researchAreas[area.translationKey];
-const Illustration = { EnergyStorage, TwoDimensional, Optoelectronics, Catalysis, Magnetism }[area.illustration];
 ---
 
 <article style={{ '--accent': area.accent }}>
-  <svg class="diagram" viewBox="0 0 400 200" role="img" aria-label={copy.diagram}>
-    <Illustration />
-  </svg>
+  <ResearchFigure {area} {lang} compact />
   <div class="copy">
     <h3 id={area.id}>{copy.title}</h3>
     <p>{copy.description}</p>
-    <a href={`${pageUrl(lang, 'research')}#${area.slug}`} aria-labelledby={`learn-${area.id} ${area.id}`}>
+    <a href={pageUrl(lang, 'research', area.slug)} aria-labelledby={`learn-${area.id} ${area.id}`}>
       <span id={`learn-${area.id}`}>{t.learnMore}</span>
       <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M2 10h15m-6-6 6 6-6 6" />
@@ -41,14 +34,6 @@ const Illustration = { EnergyStorage, TwoDimensional, Optoelectronics, Catalysis
     background: var(--color-white);
     border: var(--border);
     border-radius: 14px;
-  }
-
-  .diagram {
-    width: 100%;
-    height: clamp(180px, 15vw, 220px);
-    border-radius: 13px 13px 0 0;
-    color: var(--accent);
-    background: radial-gradient(ellipse at center, color-mix(in srgb, var(--accent) 10%, white), color-mix(in srgb, var(--accent) 4%, white));
   }
 
   .copy {

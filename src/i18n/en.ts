@@ -136,6 +136,8 @@ export const en = {
     description: 'One cell contains 24 Li, 4 P, 20 O and 4 I atoms, with four PO₄ tetrahedra and four oxygen sites outside them.',
     unavailable: 'Interactive 3D is unavailable. See the publication for structure details.',
   },
+  enlargeFigure: 'Enlarge figure',
+  closeFigure: 'Close',
   learnMore: 'Learn more',
   researchAreas: {
     energyStorage: {

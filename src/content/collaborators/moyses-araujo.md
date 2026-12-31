@@ -13,7 +13,7 @@ position:
 affiliation:
   en: Karlstad University, Sweden
   hy: Կարլստադի համալսարան, Շվեդիա
-photo: /images/collaborators/preview/moyses-araujo.png
+photo: /images/collaborators/moyses-araujo.webp
 profileUrl: https://www.kau.se/en/researchers/moyses-araujo
 photoSource: https://www.kau.se/files/styles/max_650x650/public/research-images/moysarau.jpg?itok=QFCfvkAb
 profiles:

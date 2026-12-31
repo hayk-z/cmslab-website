@@ -1,4 +1,5 @@
 ---
+import ResearchFigure from '../../components/ResearchFigure.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { researchAreas } from '../../data/researchAreas';
 import { papers } from '../../data/publications';
@@ -11,7 +12,7 @@ const { lang } = Astro.params;
 const copy = translations[lang].researchAreas;
 const t = translations[lang].publications;
 const sections = researchAreas.map(area => ({
-  ...area,
+  area,
   related: papers.filter(paper => paper.areas.includes(area.slug)),
   url: `${pageUrl(lang, 'publications')}?area=${area.slug}`,
 }));
@@ -19,10 +20,11 @@ const sections = researchAreas.map(area => ({
 
 <BaseLayout lang={lang} page="research">
   <div class="research-list">
-    {sections.map(({ slug, translationKey, related, url }) => (
-      <section id={slug} aria-labelledby={`${slug}-title`} tabindex="-1">
-        <h2 id={`${slug}-title`}>{copy[translationKey].title}</h2>
-        <p>{copy[translationKey].description}</p>
+    {sections.map(({ area, related, url }) => (
+      <section id={area.slug} aria-labelledby={`${area.slug}-title`} tabindex="-1">
+        <h2 id={`${area.slug}-title`}><a href={pageUrl(lang, 'research', area.slug)}>{copy[area.translationKey].title}</a></h2>
+        <p>{copy[area.translationKey].description}</p>
+        <ResearchFigure {area} {lang} />
         {related.length > 0 && (
           <div class="related">
             <h3>{t.related}</h3>

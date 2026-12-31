@@ -1,0 +1,42 @@
+{
+  "energy-storage": {
+    "file": "research/li6po5i.webp",
+    "doi": "10.1021/acsaem.5c03545",
+    "alt": {
+      "en": "Lithium migration paths within and between cages in Li₆PO₅I.",
+      "hy": "Լիթիումի տեղաշարժի ուղիները Li₆PO₅I-ի վանդակների ներսում և դրանց միջև։"
+    },
+    "width": 858,
+    "height": 558
+  },
+  "two-dimensional-materials": {
+    "file": "research/tungsten-nitride.webp",
+    "doi": "10.1016/j.comptc.2026.116102",
+    "alt": {
+      "en": "Hydrogen evolution on a two-dimensional W₂N₃ surface.",
+      "hy": "Ջրածնի անջատումը երկչափ W₂N₃-ի մակերևույթին։"
+    },
+    "width": 1000,
+    "height": 536
+  },
+  "optoelectronics-photonics": {
+    "file": "research/borates.webp",
+    "doi": "10.1016/j.commatsci.2026.115078",
+    "alt": {
+      "en": "Crystal structures, phase stability, diffraction, band structure and optical response of strontium titanium borates.",
+      "hy": "Ստրոնցիումի և տիտանի բորատների կառուցվածքները, փուլային կայունությունը, դիֆրակցիան, գոտիական կառուցվածքը և օպտիկական հատկությունները։"
+    },
+    "width": 1000,
+    "height": 400
+  },
+  "magnetism": {
+    "file": "research/dyf3.webp",
+    "doi": "10.1016/j.comptc.2026.115657",
+    "alt": {
+      "en": "DyF₃ nanoclusters, magnetic easy and hard axes, and magnetic moment per dysprosium ion versus cluster size.",
+      "hy": "DyF₃ նանոկլաստերները, հեշտ և դժվար մագնիսացման առանցքները և դիսպրոզիումի մեկ իոնին բաժին ընկնող մագնիսական մոմենտի կախումը կլաստերի չափից։"
+    },
+    "width": 1000,
+    "height": 371
+  }
+}

@@ -13,7 +13,7 @@ position:
 affiliation:
   en: Skoltech, Russia
   hy: Սկոլտեխ, Ռուսաստան
-photo: /images/collaborators/preview/alexander-kvashnin.png
+photo: /images/collaborators/alexander-kvashnin.webp
 profileUrl: https://www.skoltech.ru/en/persons/kvashnin-alexander
 photoSource: https://megagrant.ru/upload/iblock/6f6/xl8yds1lxj66k760czt4a6rjehy73nal.jpg
 profiles:

@@ -1,0 +1,33 @@
+---
+import ResearchFigure from '../../../components/ResearchFigure.astro';
+import { papers } from '../../../data/publications';
+import { researchAreas } from '../../../data/researchAreas';
+import { locales } from '../../../i18n/locales';
+import { pageUrl, translations } from '../../../i18n/utils';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+export function getStaticPaths() {
+  return locales.flatMap(lang => researchAreas.map(area => ({
+    params: { lang, slug: area.slug }, props: { lang, area },
+  })));
+}
+const { lang, area } = Astro.props;
+const t = translations[lang];
+const copy = t.researchAreas[area.translationKey];
+const related = papers.filter(paper => paper.areas.includes(area.slug));
+---
+<BaseLayout {lang} page="research" slug={area.slug} title={copy.title} description={copy.description} customHeading>
+  <article>
+    <a href={pageUrl(lang, 'research') + '#' + area.slug}>← {t.navigation.research}</a>
+    <h1>{copy.title}</h1>
+    <p>{copy.description}</p>
+    <ResearchFigure {area} {lang} enlarge />
+    {related.length > 0 && <a href={pageUrl(lang, 'publications') + '?area=' + area.slug}>
+      {t.publications.related} ({related.length}) →
+    </a>}
+  </article>
+</BaseLayout>
+<style>
+  article { max-width:54rem; }
+  article > a { color:var(--color-accent); }
+</style>

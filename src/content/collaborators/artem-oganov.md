@@ -13,7 +13,7 @@ position:
 affiliation:
   en: Skoltech, Russia
   hy: Սկոլտեխ, Ռուսաստան
-photo: /images/collaborators/preview/artem-oganov.jpg
+photo: /images/collaborators/artem-oganov.webp
 profileUrl: https://www.skoltech.ru/en/persons/oganov-artem
 photoSource: https://uspex-team.org/static/img/Artem_Oganov_2025.jpg
 profiles:

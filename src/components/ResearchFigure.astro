@@ -3,33 +3,30 @@ import figures from '../data/researchFigures.json';
 import type { ResearchArea } from '../data/researchAreas';
 import type { Locale } from '../i18n/locales';
 import { translations } from '../i18n/utils';
-import Catalysis from './illustrations/Catalysis.astro';
 
 interface Props { area: ResearchArea; lang: Locale; compact?: boolean; enlarge?: boolean }
 const { area, lang, compact = false, enlarge = false } = Astro.props;
 const t = translations[lang];
-const figure = area.slug === 'catalysis-energy' ? undefined : figures[area.slug];
-const src = figure && import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/' + figure.file;
+const figure = figures[area.slug];
+const src = import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/' + figure.file;
 ---
-<figure class:list={['research-figure', { compact }]} style={{ '--accent': area.accent }}>
-  {figure ? <>
-    {enlarge ? (
-      <a href={src} class="enlarge" data-enlarge aria-haspopup="dialog" aria-label={t.enlargeFigure + ' — ' + figure.alt[lang]}>
-        <img src={src} width={figure.width} height={figure.height} alt={figure.alt[lang]} />
-        <span>{t.enlargeFigure} ⤢</span>
-      </a>
-    ) : <img src={src} width={figure.width} height={figure.height} alt={figure.alt[lang]} loading="lazy" />}
-    <figcaption>
-      {!compact && <span>{figure.alt[lang]} </span>}
-      <a class="source" href={'https://doi.org/' + figure.doi}>DOI {figure.doi}</a>
-    </figcaption>
-    {enlarge && <dialog aria-label={figure.alt[lang]}>
-      <form method="dialog"><button autofocus>{t.closeFigure} ×</button></form>
-      <div class="full-size" tabindex="0" role="region" aria-label={figure.alt[lang]}>
-        <img src={src} width={figure.width} height={figure.height} alt={figure.alt[lang]} />
-      </div>
-    </dialog>}
-  </> : <svg viewBox="0 0 400 200" role="img" aria-label={t.researchAreas.catalysis.diagram}><Catalysis /></svg>}
+<figure class:list={['research-figure', { compact }]}>
+  {enlarge ? (
+    <a href={src} class="enlarge" data-enlarge aria-haspopup="dialog" aria-label={t.enlargeFigure + ' — ' + figure.alt[lang]}>
+      <img src={src} width={figure.width} height={figure.height} alt={figure.alt[lang]} />
+      <span>{t.enlargeFigure} ⤢</span>
+    </a>
+  ) : <img src={src} width={figure.width} height={figure.height} alt={figure.alt[lang]} loading="lazy" />}
+  <figcaption>
+    {!compact && <span>{figure.alt[lang]} </span>}
+    <a class="source" href={'https://doi.org/' + figure.doi}>DOI {figure.doi}</a>
+  </figcaption>
+  {enlarge && <dialog aria-label={figure.alt[lang]}>
+    <form method="dialog"><button autofocus>{t.closeFigure} ×</button></form>
+    <div class="full-size" tabindex="0" role="region" aria-label={figure.alt[lang]}>
+      <img src={src} width={figure.width} height={figure.height} alt={figure.alt[lang]} />
+    </div>
+  </dialog>}
 </figure>
 
 <script>
@@ -47,9 +44,8 @@ const src = figure && import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/' +
 <style>
   figure { margin:1.25rem 0; min-width:0; }
   figure.compact { margin:0; }
-  img, svg { display:block; width:100%; height:clamp(13rem,32vw,23rem); object-fit:contain; background:white; }
-  svg { color:var(--accent); background:radial-gradient(ellipse at center,color-mix(in srgb,var(--accent) 10%,white),color-mix(in srgb,var(--accent) 4%,white)); }
-  .compact img,.compact svg { height:clamp(180px,15vw,220px); border-radius:13px 13px 0 0; }
+  img { display:block; width:100%; height:clamp(13rem,32vw,23rem); object-fit:contain; background:white; }
+  .compact img { height:clamp(180px,15vw,220px); border-radius:13px 13px 0 0; }
   figcaption { margin-top:.5rem; color:var(--color-text-secondary); font-size:.875rem; overflow-wrap:anywhere; }
   .compact figcaption { padding-inline:clamp(1.25rem,2vw,1.875rem); }
   .source { position:relative; z-index:1; color:var(--color-accent); }

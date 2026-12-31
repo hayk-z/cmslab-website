@@ -10,14 +10,14 @@
     "height": 558
   },
   "two-dimensional-materials": {
-    "file": "research/tungsten-nitride.webp",
-    "doi": "10.1016/j.comptc.2026.116102",
+    "file": "research/tin-oxides.png",
+    "doi": "10.1021/acs.jpcc.1c10252",
     "alt": {
-      "en": "Hydrogen evolution on a two-dimensional W₂N₃ surface.",
-      "hy": "Ջրածնի անջատումը երկչափ W₂N₃-ի մակերևույթին։"
+      "en": "Stability phase diagram of two-dimensional tin oxides and the predicted Sn₂O₃ crystal structure.",
+      "hy": "Երկչափ անագի օքսիդների կայունության փուլային դիագրամը և Sn₂O₃-ի կանխատեսված բյուրեղային կառուցվածքը։"
     },
-    "width": 1000,
-    "height": 536
+    "width": 996,
+    "height": 516
   },
   "optoelectronics-photonics": {
     "file": "research/borates.webp",
@@ -28,6 +28,16 @@
     },
     "width": 1000,
     "height": 400
+  },
+  "catalysis-energy": {
+    "file": "research/tungsten-nitride.webp",
+    "doi": "10.1016/j.comptc.2026.116102",
+    "alt": {
+      "en": "Hydrogen evolution on a two-dimensional W₂N₃ surface.",
+      "hy": "Ջրածնի անջատումը երկչափ W₂N₃-ի մակերևույթին։"
+    },
+    "width": 1000,
+    "height": 536
   },
   "magnetism": {
     "file": "research/dyf3.webp",
